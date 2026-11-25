@@ -1,0 +1,152 @@
+name: atmos
+
+x-backend-environment: &backend-environment
+  ATMOS_ENV: ${ATMOS_ENV:-development}
+  DJANGO_DEBUG: ${DJANGO_DEBUG:-true}
+  DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-atmos-local-development-only-change-me}
+  DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1,backend}
+  DJANGO_CSRF_TRUSTED_ORIGINS: ${DJANGO_CSRF_TRUSTED_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
+  WEBSOCKET_ALLOWED_ORIGINS: ${WEBSOCKET_ALLOWED_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
+  POSTGRES_DB: ${POSTGRES_DB:-atmos}
+  POSTGRES_USER: ${POSTGRES_USER:-atmos}
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-atmos-local-only}
+  POSTGRES_HOST: postgres
+  POSTGRES_PORT: 5432
+  REDIS_URL: redis://redis:6379/0
+  CELERY_BROKER_URL: redis://redis:6379/1
+  CELERY_RESULT_BACKEND: redis://redis:6379/2
+  WEATHER_PROVIDER: ${WEATHER_PROVIDER:-demo}
+  OPENWEATHER_API_KEY: ${OPENWEATHER_API_KEY:-}
+  WEATHER_CACHE_TTL_SECONDS: ${WEATHER_CACHE_TTL_SECONDS:-300}
+  MONITORED_CITY_LEASE_SECONDS: ${MONITORED_CITY_LEASE_SECONDS:-1800}
+  WEATHER_REFRESH_INTERVAL_SECONDS: ${WEATHER_REFRESH_INTERVAL_SECONDS:-300}
+  WEATHER_REQUEST_TIMEOUT_SECONDS: ${WEATHER_REQUEST_TIMEOUT_SECONDS:-5}
+  WEATHER_MAX_RETRIES: ${WEATHER_MAX_RETRIES:-2}
+  MAX_HISTORY_RANGE_DAYS: ${MAX_HISTORY_RANGE_DAYS:-31}
+  MAX_CSV_EXPORT_RANGE_DAYS: ${MAX_CSV_EXPORT_RANGE_DAYS:-90}
+  MAX_CSV_EXPORT_ROWS: ${MAX_CSV_EXPORT_ROWS:-50000}
+  LLM_MODEL: ${LLM_MODEL:-demo}
+  AGENT_MAX_TOOL_ITERATIONS: ${AGENT_MAX_TOOL_ITERATIONS:-5}
+  LOG_LEVEL: ${LOG_LEVEL:-INFO}
+
+services:
+  postgres:
+    image: postgres:16.6-alpine3.21
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-atmos}
+      POSTGRES_USER: ${POSTGRES_USER:-atmos}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-atmos-local-only}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  redis:
+    image: redis:7.4.1-alpine3.20
+    command: ["redis-server", "--appendonly", "yes", "--save", "60", "1"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 3s
+    volumes:
+      - redis-data:/data
+    restart: unless-stopped
+
+  migrate:
+    image: atmos-backend:local
+    build:
+      context: ./backend
+    environment: *backend-environment
+    command: ["python", "manage.py", "migrate", "--noinput"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  backend:
+    image: atmos-backend:local
+    build:
+      context: ./backend
+    environment: *backend-environment
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_started
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/live/', timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+    init: true
+    restart: unless-stopped
+
+  celery-worker:
+    image: atmos-backend:local
+    environment: *backend-environment
+    command: ["celery", "-A", "config", "worker", "--loglevel=INFO"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "celery -A config inspect ping -d celery@$${HOSTNAME} --timeout=3 | grep -q pong"]
+      interval: 20s
+      timeout: 8s
+      retries: 5
+      start_period: 15s
+    init: true
+    restart: unless-stopped
+
+  celery-beat:
+    image: atmos-backend:local
+    environment: *backend-environment
+    command: ["celery", "-A", "config", "beat", "--loglevel=INFO", "--schedule=/tmp/celerybeat-schedule"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "test -f /tmp/celerybeat-schedule && kill -0 1"]
+      interval: 20s
+      timeout: 3s
+      retries: 5
+      start_period: 15s
+    init: true
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+    environment:
+      VITE_PROXY_TARGET: http://backend:8000
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${FRONTEND_PORT:-5173}:5173"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5173/').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+    init: true
+    restart: unless-stopped
+
+volumes:
+  postgres-data:
+  redis-data:
+
