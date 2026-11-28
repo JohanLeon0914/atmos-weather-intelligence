@@ -6,4 +6,3 @@ urlpatterns = [
     path("live/", live, name="health-live"),
     path("ready/", ready, name="health-ready"),
 ]
-

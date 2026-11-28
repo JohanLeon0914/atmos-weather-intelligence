@@ -18,16 +18,20 @@ def ready(_request):
         "redis": {"status": "healthy" if redis_healthy else "unavailable"},
     }
     if not postgres_healthy:
-        return JsonResponse(
-            {"status": "unavailable", "dependencies": dependencies}, status=503
-        )
+        return JsonResponse({"status": "unavailable", "dependencies": dependencies}, status=503)
     if not redis_healthy:
         return JsonResponse(
             {
                 "status": "degraded",
                 "dependencies": dependencies,
-                "limitations": ["cache", "websocket_distribution", "background_jobs"],
+                "limitations": [
+                    "cache",
+                    "websocket_distribution",
+                    "refresh_coordination",
+                    "monitoring_leases",
+                    "background_jobs",
+                    "weather_refresh_throttling",
+                ],
             }
         )
     return JsonResponse({"status": "healthy", "dependencies": dependencies})
-

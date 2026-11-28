@@ -13,4 +13,3 @@ def test_real_postgres_and_redis_connectivity() -> None:
     cache.set("atmos:test:connectivity", "ok", timeout=5)
     assert cache.get("atmos:test:connectivity") == "ok"
     cache.delete("atmos:test:connectivity")
-

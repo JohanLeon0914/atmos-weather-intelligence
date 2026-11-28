@@ -72,18 +72,17 @@ flowchart LR
 
 ## Cloud topology
 
-The optional cloud design keeps identical use cases/adapters. Separate Cloud Run services host frontend and backend; backend WSS connections use a configured request timeout and clients reconnect before/after termination. Cloud SQL is authoritative; Memorystore supplies cache/channel distribution across instances. Secret Manager injects credentials. Artifact Registry stores images and Cloud Logging receives structured stdout. Cloud Scheduler sends authenticated requests to a protected internal refresh endpoint or starts a Cloud Run Job; ordinary request-driven Cloud Run instances do not run persistent Beat. Migrations run as a one-off authenticated job before traffic. VPC connectivity is required for Memorystore; Cloud SQL pooling/concurrency are capped.
+The prepared Phase 7.1 design uses separate Cloud Run services for the static React gateway and Django ASGI. The gateway protects HTTP and WSS with Basic auth and forwards requests to the IAM-restricted Django service. WebSocket connections time out and clients reconnect, resubscribe and reconcile from REST. Cloud SQL stores observations and conversations. Private Memorystore supplies Redis cache, channel distribution and provider accounting. Cloud Scheduler starts a bounded Job using OAuth. Both the scheduler and the API reuse the existing ingestion service. A separate one-off Job owns schema migrations. The [runbook](../../infra/cloud/README.md) documents credentials, network settings, data transfer and the cost gate.
 
 ```mermaid
 flowchart TB
-    User --> Auth[Authenticated public edge]
-    Auth --> FE[Cloud Run frontend]
-    Auth --> BE[Cloud Run backend HTTP/WSS]
+    User -->|Basic auth over HTTPS and WSS| FE[Cloud Run React gateway]
+    FE -->|Audience-bound Google ID token| BE[Cloud Run Django ASGI]
     BE --> SQL[(Cloud SQL PostgreSQL)]
     BE --> MEM[(Memorystore Redis)]
-    BE --> Vertex[Vertex AI via LiteLLM]
+    BE --> Groq[Groq via LiteLLM]
     BE --> Wx[Weather provider]
-    Scheduler[Cloud Scheduler] -->|OIDC| Refresh[Protected endpoint or Cloud Run Job]
+    Scheduler[Cloud Scheduler] -->|OAuth| Refresh[Cloud Run refresh Job]
     Refresh --> SQL
     Refresh --> MEM
     Secrets[Secret Manager] -. inject .-> BE
@@ -135,7 +134,9 @@ Retries: at most two additional attempts, exponential backoff with jitter, only 
 
 ### Monitoring boundedness
 
-A city becomes monitored when selected/refreshed. Redis stores a sorted-set lease with last-interest time; the approved configurable default lease is 30 minutes. Active dashboard sessions renew the lease without triggering provider requests. Beat refreshes only non-expired leases in bounded batches, deduplicated by per-city locks. Provider quota budgets and concurrency limits cap each run. On Redis failure, scheduled monitoring pauses safely; direct requests still use DB/provider fallback. Cloud Scheduler uses the same service and lease rules. Lease behavior is implemented in Phase 3, not the foundation.
+A city becomes monitored on explicit monitor/refresh or WebSocket subscription. Redis stores a sorted-set lease scored by expiry; the default is 30 minutes. Lua activation removes expired entries, enforces the configured global cap, and renews an existing member without changing its count. Enumeration uses bounded score queries, never key scans. Renewal never calls the provider. Beat dispatches only active cities in bounded batches. On Redis failure, scheduled refresh and lease activation pause safely.
+
+Refresh locks use `weather:refresh-lock:v1:{provider}:{city_uuid}`, random owner tokens, atomic `SET NX EX`, and compare-token/delete Lua release. Locks expire after a bounded duration. Contenders poll persisted state for at most the configured short wait, then return fallback or a controlled error. After lock acquisition, the service checks again for a newly fresh row. Real provider traffic fails closed when coordination is unavailable; Demo remains available. PostgreSQL uniqueness is the final duplicate defense.
 
 ## WebSocket update sequence and consistency
 
@@ -154,7 +155,9 @@ sequenceDiagram
     Note over UI,CH: On reconnect: resubscribe then REST resync
 ```
 
-Delivery is best-effort and may duplicate, reorder, or be missed. PostgreSQL and REST are authoritative. Clients subscribe to at most two selected city IDs, use exponential backoff with jitter and a capped delay, stop/reduce retry while offline/hidden, resubscribe, and refetch REST state after reconnect. Connection status is visible. Events contain no claim of durable exactly-once delivery.
+Delivery is best-effort and may duplicate, reorder, or be missed. PostgreSQL and REST are authoritative. Clients subscribe to at most two selected city IDs, use exponential backoff with jitter and a capped delay, stop/reduce retry while offline/hidden, resubscribe, and refetch REST latest/history after reconnect. Acknowledgements do not imply replay. Events contain no claim of durable exactly-once delivery.
+
+The repository registers Channels publication with `transaction.on_commit`, only for a newly created row. Publication failure is logged and cannot undo a commit. A process can stop after commit and before publishing, so a notification can be lost; a transactional outbox was not added because REST reconciliation satisfies the current delivery contract without a durable replay requirement. Celery retries are not layered over provider retries: workers report controlled refresh failures, while transient retries remain bounded inside the provider adapter.
 
 ## Agent tool execution sequence
 
@@ -188,7 +191,7 @@ At most five iterations, a total timeout, token budget, date/range/row limits, a
 |---|---|---|
 | Weather provider timeout/5xx/429 | bounded retry; honor bounded Retry-After; stale DB fallback; explicit source | No |
 | No provider and no persisted row | typed `weather_data_unavailable`, not synthetic data | No |
-| Redis unavailable | bypass cache/locks, DB/provider path; WS/scheduling degraded; log | Ready may be degraded; policy decision below |
+| Redis unavailable | historical reads remain available; cache, real-provider refresh, leases, WS distribution and scheduling degrade | Ready is HTTP 200 degraded while PostgreSQL is available |
 | PostgreSQL unavailable | reject data operations; no false cache-only authority | Not ready |
 | Duplicate/concurrent refresh | unique key + conflict-safe fetch; publish only for created row | No |
 | Cache write fails | return committed row, log | No |
@@ -198,7 +201,7 @@ At most five iterations, a total timeout, token budget, date/range/row limits, a
 | Invalid/prompt-injection input | reject/contain; only fixed tools and validated args | No |
 | Tool failure/no data | explicit error/abstention; no fabricated answer | No |
 
-Liveness means the process event loop responds without checking dependencies. Readiness requires application initialization and PostgreSQL. Healthy PostgreSQL and Redis returns HTTP 200 `healthy`; healthy PostgreSQL with unavailable Redis returns HTTP 200 `degraded`; unavailable PostgreSQL returns HTTP 503 `unavailable`. Weather and LLM providers never gate readiness. Degraded mode preserves database-backed REST access but disables or weakens recent-data caching, cross-instance WebSocket distribution, refresh locks/monitoring leases, and Redis-broker background jobs. Responses expose only safe dependency states and limitation codes.
+Liveness means the process event loop responds without checking dependencies. Readiness requires application initialization and PostgreSQL. Healthy PostgreSQL and Redis returns HTTP 200 `healthy`; healthy PostgreSQL with unavailable Redis returns HTTP 200 `degraded`; unavailable PostgreSQL returns HTTP 503 `unavailable`. Weather and LLM providers never gate readiness. Degraded mode preserves database-backed REST access but disables cache, cross-instance WebSocket distribution, refresh coordination, monitoring leases, and Redis-broker jobs. Historical read throttles fail open; real provider refresh does not. Responses expose safe dependency states and limitation codes.
 
 ## Patterns selected
 
@@ -224,6 +227,5 @@ Liveness means the process event loop responds without checking dependencies. Re
 ## Trade-offs and decisions requiring approval
 
 1. OpenWeather is the approved proposed production adapter; account quota/terms must still be verified before Phase 2. Demo mode prevents credentials from blocking foundation startup.
-2. Cloud deployment and Vertex usage may incur cost; provisioning and budget approval remain deferred to Phase 7.
-3. Basic authentication mechanism for both HTTP and WSS must be selected before Phase 7 (recommended: Identity-Aware Proxy or signed application session; never URL credentials).
+2. Phase 7.2 cloud provisioning, the seven-day operating budget and teardown need separate human approval.
 

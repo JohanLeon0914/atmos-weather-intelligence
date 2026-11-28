@@ -9,7 +9,7 @@ Current-weather reads must be responsive and quota-conscious, Redis caching is m
 
 ## Decision
 
-Use cache-aside Redis keys `weather:latest:v1:{city_id}` with configurable default TTL 300 seconds. Freshness derives from provider observation time. On miss/stale/corruption, consult latest DB data, call the provider only when refresh is needed, persist idempotently, then update cache best-effort. Provider failure returns the latest DB row with `source=database_fallback` and `is_stale=true`, or a controlled no-data error. Short token-owned Redis locks reduce stampedes; constraints resolve races. Redis failure bypasses cache/locks. Monitoring uses an approved configurable 30-minute lease; dashboard renewal changes lease interest only and never directly calls the provider.
+Use cache-aside Redis keys `weather:latest:v1:{city_id}` with configurable default TTL 300 seconds. Freshness derives from provider observation time. On miss/stale/corruption, consult latest DB data, call the provider only when refresh is needed, persist idempotently, then update cache best-effort. Provider failure returns the latest DB row with `source=database_fallback` and `is_stale=true`, or a controlled no-data error. Token-owned Redis locks reduce stampedes; constraints resolve races. If Redis coordination is unavailable, real provider requests are suppressed and the service returns persisted fallback or a controlled error. Monitoring uses an approved configurable 30-minute lease; renewal changes lease interest and never directly calls the provider.
 
 ## Alternatives
 
@@ -20,5 +20,5 @@ Use cache-aside Redis keys `weather:latest:v1:{city_id}` with configurable defau
 
 ## Consequences
 
-PostgreSQL stays authoritative and cache failure cannot corrupt observations. Some duplicate provider calls are possible when Redis fails; provider concurrency/rate limits and database uniqueness bound damage. Every caller must propagate source/freshness metadata. Readiness remains HTTP 200 `degraded` while PostgreSQL works, with caching, WebSocket distribution, monitoring locks/leases, and Redis-broker jobs reported as limited.
+PostgreSQL stays authoritative and cache failure cannot corrupt observations. Historical reads fail open if Redis-backed throttling is unavailable, but external refresh fails closed to avoid uncontrolled provider traffic. Demo refresh can continue without external quota. Every caller propagates source/freshness metadata. Readiness remains HTTP 200 `degraded` while PostgreSQL works, with caching, WebSocket distribution, refresh coordination, monitoring leases, and Redis-broker jobs reported as limited.
 

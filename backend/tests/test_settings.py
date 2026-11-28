@@ -1,6 +1,7 @@
 import pytest
 from django.core.exceptions import ImproperlyConfigured
 
+from config import settings
 from config.settings import env_bool, env_int
 
 
@@ -17,3 +18,7 @@ def test_env_int_enforces_minimum(monkeypatch) -> None:
     with pytest.raises(ImproperlyConfigured, match="at least 1"):
         env_int("TEST_INTEGER", 2, minimum=1)
 
+
+def test_http_client_request_loggers_do_not_emit_query_string_credentials():
+    assert settings.LOGGING["loggers"]["httpx"]["level"] == "WARNING"
+    assert settings.LOGGING["loggers"]["httpcore"]["level"] == "WARNING"

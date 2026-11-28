@@ -60,7 +60,8 @@ jobs:
       - run: uv run python manage.py check
       - run: uv run python manage.py migrate --noinput
       - run: uv run python manage.py showmigrations --plan
-      - run: uv run pytest
+      - run: uv run python ../evaluations/run_eval.py --mode deterministic --output-dir /tmp/atmos-agent-eval
+      - run: uv run pytest tests ../evaluations/test_run_eval.py --cov=weather --cov=agents --cov-report=term-missing --cov-fail-under=85
 
   frontend:
     runs-on: ubuntu-24.04
@@ -79,4 +80,23 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+
+  dashboard-e2e:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.14.0"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+        working-directory: frontend
+      - run: npx playwright install --with-deps chromium
+        working-directory: frontend
+      - run: docker compose up -d --build
+      - run: npm run test:e2e
+        working-directory: frontend
+      - if: always()
+        run: docker compose down
 

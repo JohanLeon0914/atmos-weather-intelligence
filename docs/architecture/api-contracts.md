@@ -54,7 +54,31 @@ Safe codes include `invalid_parameter` (400), `csrf_failed` (403), `not_found` (
 
 ### `GET /api/v1/cities/`
 
-Purpose: search/select canonical cities. Query: `search` (trimmed 2-100 chars), optional `country_code`, `page`, `page_size`. Results contain UUID, name, country, coordinates; never provider credentials. Response uses `{count,next,previous,results}`. Rate limit prevents enumeration/provider abuse. Initial implementation searches persisted/demo catalog only; provider geocoding, if added, is explicit and cached.
+Purpose: search/select canonical cities. Query: `search` (trimmed 2-100 chars), optional ISO `country_code`, `page`, `page_size`. Search is accent/case/whitespace normalized and starts with the local catalog. Results contain UUID, name, country, coordinates; never provider credentials. Response includes `{count,next,previous,results,candidates,geocoding_status}`. In demo mode candidates are always empty and geocoding status is `local_only`. With `WEATHER_PROVIDER=openweather` and a configured key, OpenWeather Direct Geocoding may add at most five external candidates; candidates are signed, expire after ten minutes, and are not persisted during search. Status is one of `local_only|external|cached|pending|unavailable`. A 10/minute search throttle, fixed provider endpoint, 3-second timeout, 10-minute result cache and Redis in-flight key protect the upstream quota. If Redis/cache is unavailable, search returns local results and does not call geocoding. Validation errors are 400; over-limit requests are 429; provider failure is represented as `geocoding_status=unavailable` while preserving local results.
+
+Example external candidate:
+
+```json
+{
+  "count": 0,
+  "next": null,
+  "previous": null,
+  "results": [],
+  "candidates": [{
+    "candidate_token": "short-lived-signed-token",
+    "name": "Berlin",
+    "country_code": "DE",
+    "latitude": "52.520000",
+    "longitude": "13.405000",
+    "state": ""
+  }],
+  "geocoding_status": "external"
+}
+```
+
+### `POST /api/v1/cities/resolve/`
+
+Purpose: persist a city only after the user explicitly selects a geocoding candidate. Request body: `{"candidate_token":"..."}`. Tokens are signed by the backend and expire after ten minutes; arbitrary coordinates, URLs, or provider IDs are not accepted. The service reuses a canonical city when name/country and coordinates identify the same place, otherwise inserts it under the database canonical-coordinate uniqueness constraint. Response is `{city,created}` with HTTP 201 for a new city or 200 for a reused one. Invalid/expired tokens return a safe 400 error; uniqueness races resolve to the canonical row.
 
 ### `GET /api/v1/weather/`
 
@@ -78,7 +102,7 @@ Response:
 }
 ```
 
-Uses PostgreSQL, not external provider/cache, because it is historical truth. ORM filtering and indexed ordering; invalid city/range/page is 400, inaccessible/unknown city is 404. Payload/page bounds apply.
+Uses PostgreSQL, not external provider/cache, because it is historical truth. Rows are filtered by the configured `WEATHER_PROVIDER`; a demo observation is not returned when the application is configured for OpenWeather, and vice versa. Future agent tools must apply the same configured-provider filter. When the last successful OpenWeather fetch is inside `OPENWEATHER_MIN_REFRESH_INTERVAL_SECONDS` (default 600 seconds), explicit or scheduled refresh reuses the persisted row with `source=provider_cooldown`; age/freshness still comes from the observation timestamp, so this may correctly be stale. ORM filtering and indexed ordering; invalid city/range/page is 400, inaccessible/unknown city is 404. Payload/page bounds apply.
 
 ### `GET /api/v1/dashboard-data/`
 
@@ -151,7 +175,7 @@ Content is 1-4,000 characters. `client_message_id` is session/conversation-idemp
 
 ## WebSocket `/ws/weather/`
 
-Connection requires an allowed origin and the same anonymous/authenticated session boundary; cloud requires authentication. Client sends at most two canonical city subscriptions:
+Connection requires an allowed origin; public cloud deployments require authentication. Client sends at most the configured number of canonical city subscriptions (default two):
 
 ```json
 {"type": "weather.subscribe.v1", "schema_version": 1, "city_ids": ["d6c8...", "52a1..."]}
@@ -178,9 +202,15 @@ Created event:
 }
 ```
 
-Errors use `weather.error.v1` with safe `code` and optional request correlation, never secrets. Invalid payload, >2 IDs, inaccessible IDs, oversized frames, or message-rate violations cause error and, for abuse, close with a documented 4xxx code. Server ping/idle policy is bounded.
+Errors use `weather.error.v1` with safe `code`, never secrets. Supported codes include `invalid_json`, `invalid_message`, `unsupported_message`, `invalid_city_ids`, `city_not_found`, `subscription_limit_exceeded`, `message_too_large`, `binary_messages_unsupported`, and `rate_limited`. Oversized and rate-abusive clients close with 4409/4429. Disconnect removes every group membership.
 
-The frontend deduplicates `event_id` and `observation_id`, does not replace a newer observation with an older timestamp/id, coalesces query invalidations, and regards payload as a hint. On reconnect it uses capped exponential backoff/jitter, resubscribes, then refetches REST state. There is no replay cursor or delivery guarantee.
+Unsubscribe uses `{"type":"weather.unsubscribe.v1","schema_version":1,"city_ids":["..."]}` and returns `weather.unsubscribed.v1`. Acknowledgements confirm group membership only; they do not replay events missed before subscription or during disconnect.
+
+The frontend deduplicates `event_id` and `observation_id`, does not replace a newer observation with an older timestamp/id, coalesces query invalidations, and regards payload as a hint. On reconnect it uses capped exponential backoff/jitter, resubscribes, then refetches latest dashboard state and bounded history from REST. There is no replay cursor or delivery guarantee.
+
+### `POST /api/v1/weather/monitor/`
+
+Activates or renews a bounded monitoring lease for one or two city UUIDs without contacting a provider. Returns 200 with lease entries and duration; Redis unavailable returns safe 503 `dependency_unavailable`, while the global cap returns 409 `monitoring_limit_exceeded`. Renewal never refreshes weather. WebSocket subscription activates the same lease best-effort.
 
 ## Typed agent tool contracts
 
@@ -199,6 +229,8 @@ All tools are server-registered, Pydantic-validated, session-independent read-on
 ```
 
 `city_id` is required; dates are optional only when the user clearly asks for latest data, in which case a documented latest/bounded default applies. `limit` 1-100. Result status is `ok`, `no_data`, or `error`; rows include IDs, city, measurement timestamp and normalized metrics. Evidence includes canonical filters, returned/total bounded count, and observation IDs. Missing/ambiguous city/date produces a clarification requirement, not guessed arguments.
+
+Implemented behavior: exactly one of `city_id` or `city_name` is required; `country_code` is allowed only with a name. Dates may be omitted together for bounded latest-history lookup; otherwise both must be present and timezone-aware. `order` is `asc|desc`. Results can be `clarification_required` and include canonical city candidates if a name is ambiguous. Every tool query filters by configured provider, so demo and real rows cannot mix. Statistics use database aggregation and round to two decimals with decimal `ROUND_HALF_UP`; average is over stored observations, not time-weighted.
 
 ### `calcular_estadistica`
 
@@ -226,7 +258,18 @@ Allowlisted metrics: `temperature_c`, `humidity_percent`, `wind_speed_mps`; oper
 }
 ```
 
-Requires exactly two distinct cities and the same metric/operation allowlists. Backend returns per-city values/counts and deterministic signed/absolute difference only when both have data. Otherwise status is `no_data` with per-city availability; the LLM must abstain from comparison.
+Requires exactly two distinct city names and the same metric/operation allowlists. Backend returns per-city values/counts and deterministic signed difference (city 1 minus city 2) only when both have data. Otherwise status is `no_data` with per-city availability and null difference; the assistant abstains.
+
+## Conversation REST contracts (implemented in Phase 5)
+
+All endpoints use same-origin Django session cookies and CSRF tokens for mutations. Conversation UUIDs alone do not authorize access; every operation is filtered by a salted HMAC of the session key. Messages are limited to 4,000 characters, bodies to 8 KiB, and pages to 1-50 (default 50). Tool traces expose only validated arguments, sanitized results/evidence, status and duration; hidden reasoning and raw provider errors are excluded.
+
+- `GET /api/v1/conversations/`: returns `{count,next,previous,results,agent,csrf_token}`. `agent.status` is `available|unavailable`; no provider call occurs.
+- `POST /api/v1/conversations/`: optional `{title}` (1-120 chars), creates session-owned conversation (201); unknown fields/invalid title return 400.
+- `GET /api/v1/conversations/{uuid}/messages/`: chronological messages and safe run/tool summaries. Foreign/nonexistent UUID returns 404.
+- `POST /api/v1/conversations/{uuid}/messages/`: `{content,client_message_id}` with UUID idempotency key. New completed result returns 201; persisted failed run returns 503; duplicate completed submission replays with 200; active overlap returns 409; invalid input 400; rate cap 429; unavailable rate-limit dependency 503.
+
+The response has `user_message`, `assistant_message`, `run`, and `replayed`. `run` includes status, configured model, bounded iterations, duration, safe error category, token usage only when provided by LiteLLM, and sanitized tool traces. Missing credentials produce `llm_not_configured`; production does not fall back to a fake/scripted model.
 
 ## Cache behavior summary
 

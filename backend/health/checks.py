@@ -20,4 +20,3 @@ def check_redis() -> bool:
         return healthy
     except Exception:
         return False
-

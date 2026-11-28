@@ -1,4 +1,4 @@
 # Infrastructure
 
-This directory is reserved for the optional, approval-gated Phase 7 Google Cloud deployment. Phase 1 provisions no cloud resources and includes no Terraform configuration.
+Phase 7.1 prepares the optional Google Cloud assessment deployment. See the [deployment runbook](cloud/README.md) and [cost approval gate](cloud/costs.md). Local Docker Compose remains the default. Provisioning requires separate Phase 7.2 approval.
 

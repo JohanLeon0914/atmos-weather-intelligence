@@ -116,9 +116,24 @@ Default REST pagination remains page-number pagination for assessment clarity wi
 
 ## Agent persistence
 
-An opaque random token is stored client-side in a secure, SameSite cookie; only its digest is stored. Every conversation/message/run query is scoped by session. IDs alone never authorize access. Public deployment layers authenticated identity above this same ownership boundary.
+The Django anonymous session cookie identifies the owner; `Conversation` stores a salted HMAC digest of the session key, not the raw key. Every conversation/message/run query is scoped by that digest. IDs alone never authorize access. Public deployment layers authenticated identity above this same ownership boundary.
 
-Messages store only user-visible content/roles. `AgentRun` stores status/model/timing/iteration/error metadata. `ToolCall` stores allowlisted tool name, validated arguments, size-bounded sanitized results, status, and duration. API keys, authorization headers, prompts with secrets, raw provider responses, and hidden chain-of-thought are never stored or exposed. Retention for conversations/tool results is configurable and disclosed.
+`Message` stores user-visible content/role, optional client message UUID and timestamp. `AgentRun` stores status/model/timing/iteration/safe-error metadata and token usage only when actually returned by LiteLLM. `ToolCall` stores one fixed tool name, validated arguments, sanitized results, status, duration and safe error category. API keys, authorization headers, raw provider responses, and hidden reasoning are never stored or exposed. Credential-like user substrings are redacted before persistence and model context. Conversation retention is not automated and must be decided before public deployment.
+
+```mermaid
+erDiagram
+    CONVERSATION ||--o{ MESSAGE : contains
+    CONVERSATION ||--o{ AGENT_RUN : executes
+    MESSAGE ||--o| AGENT_RUN : input
+    AGENT_RUN ||--o{ TOOL_CALL : records
+```
+
+- `Conversation`: UUID primary key, indexed session HMAC digest, title, created/updated timestamps.
+- `Message`: UUID, conversation FK, role, content, nullable idempotency UUID, timestamp. Conditional unique `(conversation_id, client_message_id)` and chronological index `(conversation_id, created_at)`.
+- `AgentRun`: UUID, conversation FK, one-to-one input message, status, model ID, iteration count, duration, safe error code, optional actual token usage and lifecycle timestamps. Indexed `(conversation_id, status)`.
+- `ToolCall`: UUID, run FK, allowlisted tool name, validated args JSON, sanitized result JSON, status, duration, safe error code. Indexed `(agent_run_id, created_at)`.
+
+A conversation row lock serializes sends. An abandoned running record older than configured timeout plus grace is marked failed. The initial message/run transaction commits before an external LLM call begins.
 
 ## Freshness and provenance semantics
 

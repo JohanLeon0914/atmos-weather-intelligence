@@ -1,4 +1,6 @@
 .venv
+.venv-phase5
+.cache
 __pycache__
 .pytest_cache
 .ruff_cache

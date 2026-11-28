@@ -38,7 +38,14 @@ def test_readiness_is_degraded_when_redis_is_unavailable(_postgres, _redis, clie
     body = response.json()
     assert body["status"] == "degraded"
     assert body["dependencies"]["redis"] == {"status": "unavailable"}
-    assert set(body["limitations"]) == {"cache", "websocket_distribution", "background_jobs"}
+    assert set(body["limitations"]) == {
+        "cache",
+        "websocket_distribution",
+        "refresh_coordination",
+        "monitoring_leases",
+        "background_jobs",
+        "weather_refresh_throttling",
+    }
     assert "exception" not in response.content.decode().lower()
 
 
@@ -61,4 +68,3 @@ def test_health_endpoints_reject_unsupported_methods(client: Client) -> None:
 
     assert response.status_code == 405
     assert b"secret" not in response.content.lower()
-

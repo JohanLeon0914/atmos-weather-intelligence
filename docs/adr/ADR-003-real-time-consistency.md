@@ -20,5 +20,5 @@ Use Django Channels with Redis channel layers and city-specific groups. Publish 
 
 ## Consequences
 
-Committed data is never intentionally announced early, and cross-instance distribution works through Redis. Delivery remains at-most/best-effort with possible duplicates; PostgreSQL/REST are the consistency authority. A publisher outage delays UI updates but does not roll back data.
+Committed data is never intentionally announced early, and cross-process distribution works through Redis. Delivery is best-effort with possible duplicates or loss; PostgreSQL/REST are the consistency authority. A publisher outage does not roll back data. No outbox is used because REST reconciliation is sufficient for this assessment; a process failure between commit and publish can lose a notification.
 

@@ -74,6 +74,7 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
+    "config.middleware.ControlledDatabaseFailureMiddleware",
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
@@ -102,6 +103,13 @@ TEMPLATES = [
     }
 ]
 
+TEST_DATABASE_TIMEOUT_MS = 60_000 if ENVIRONMENT == "test" else 3_500
+TEST_DATABASE_LOCK_TIMEOUT_MS = 60_000 if ENVIRONMENT == "test" else 1_500
+POSTGRES_STATEMENT_TIMEOUT_MS = env_int(
+    "POSTGRES_STATEMENT_TIMEOUT_MS", TEST_DATABASE_TIMEOUT_MS, 100
+)
+POSTGRES_LOCK_TIMEOUT_MS = env_int("POSTGRES_LOCK_TIMEOUT_MS", TEST_DATABASE_LOCK_TIMEOUT_MS, 100)
+
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.postgresql",
@@ -110,9 +118,17 @@ DATABASES = {
         "PASSWORD": os.getenv("POSTGRES_PASSWORD", "atmos-local-only"),
         "HOST": os.getenv("POSTGRES_HOST", "postgres"),
         "PORT": env_int("POSTGRES_PORT", 5432, 1),
-        "CONN_MAX_AGE": env_int("POSTGRES_CONN_MAX_AGE", 60),
+        # Persistent connections are useful for the app server but can outlive
+        # temporary pytest databases, especially across Channels' sync workers.
+        "CONN_MAX_AGE": env_int("POSTGRES_CONN_MAX_AGE", 0 if ENVIRONMENT == "test" else 60),
         "CONN_HEALTH_CHECKS": True,
-        "OPTIONS": {"connect_timeout": env_int("DEPENDENCY_CHECK_TIMEOUT_SECONDS", 2, 1)},
+        "OPTIONS": {
+            "connect_timeout": env_int("DEPENDENCY_CHECK_TIMEOUT_SECONDS", 2, 1),
+            "options": (
+                f"-c statement_timeout={POSTGRES_STATEMENT_TIMEOUT_MS} "
+                f"-c lock_timeout={POSTGRES_LOCK_TIMEOUT_MS}"
+            ),
+        },
     }
 }
 
@@ -145,7 +161,14 @@ CELERY_BROKER_URL = os.getenv("CELERY_BROKER_URL", REDIS_URL)
 CELERY_RESULT_BACKEND = os.getenv("CELERY_RESULT_BACKEND", REDIS_URL)
 CELERY_TASK_TRACK_STARTED = True
 CELERY_TASK_TIME_LIMIT = 300
+CELERY_TASK_SOFT_TIME_LIMIT = 60
 CELERY_TIMEZONE = "UTC"
+CELERY_BEAT_SCHEDULE = {
+    "dispatch-monitored-weather-refresh": {
+        "task": "weather.dispatch_monitored_refreshes",
+        "schedule": env_int("WEATHER_REFRESH_INTERVAL_SECONDS", 300, 60),
+    }
+}
 
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
@@ -165,6 +188,12 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 REST_FRAMEWORK = {
     "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],
     "EXCEPTION_HANDLER": "config.exceptions.safe_exception_handler",
+    "DEFAULT_THROTTLE_RATES": {
+        "weather_read": "120/min",
+        "weather_city_search": "10/min",
+        "weather_refresh": "20/min",
+        "weather_export": "10/min",
+    },
 }
 
 SESSION_COOKIE_HTTPONLY = True
@@ -178,6 +207,9 @@ if ENVIRONMENT == "production":
     SECURE_SSL_REDIRECT = env_bool("DJANGO_SECURE_SSL_REDIRECT", True)
     SECURE_HSTS_SECONDS = env_int("DJANGO_SECURE_HSTS_SECONDS", 3600)
     SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+    if env_bool("ATMOS_CLOUD_RUN"):
+        SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+        SECURE_REDIRECT_EXEMPT = [r"^health/live/$"]
 
 LOG_LEVEL = os.getenv("LOG_LEVEL", "INFO").upper()
 LOGGING = {
@@ -189,16 +221,52 @@ LOGGING = {
     "loggers": {
         "django.server": {"handlers": ["console"], "level": LOG_LEVEL, "propagate": False},
         "django.db.backends": {"handlers": ["console"], "level": "WARNING", "propagate": False},
+        # httpx emits full request URLs at INFO, including OpenWeather's query-string API key.
+        "httpx": {"handlers": ["console"], "level": "WARNING", "propagate": False},
+        "httpcore": {"handlers": ["console"], "level": "WARNING", "propagate": False},
     },
 }
 
-# Phase 1 establishes validated configuration only; business use is implemented in later phases.
+WEATHER_PROVIDER = os.getenv("WEATHER_PROVIDER", "demo").strip().lower()
+OPENWEATHER_API_KEY = os.getenv("OPENWEATHER_API_KEY", "").strip()
+OPENWEATHER_BASE_URL = "https://api.openweathermap.org/data/2.5/weather"
+OPENWEATHER_MIN_REFRESH_INTERVAL_SECONDS = env_int(
+    "OPENWEATHER_MIN_REFRESH_INTERVAL_SECONDS", 600, 600
+)
+OPENWEATHER_PERMANENT_CITY_IDS = env_list("OPENWEATHER_PERMANENT_CITY_IDS", "")
+OPENWEATHER_REQUEST_BUDGET_PER_MINUTE = env_int("OPENWEATHER_REQUEST_BUDGET_PER_MINUTE", 30, 1)
+OPENWEATHER_REQUEST_BUDGET_PER_MONTH = env_int("OPENWEATHER_REQUEST_BUDGET_PER_MONTH", 10000, 1)
+WEATHER_CACHE_TTL_SECONDS = env_int("WEATHER_CACHE_TTL_SECONDS", 300, 1)
 MONITORED_CITY_LEASE_SECONDS = env_int("MONITORED_CITY_LEASE_SECONDS", 1800, 60)
 WEATHER_REFRESH_INTERVAL_SECONDS = env_int("WEATHER_REFRESH_INTERVAL_SECONDS", 300, 60)
 WEATHER_REQUEST_TIMEOUT_SECONDS = env_int("WEATHER_REQUEST_TIMEOUT_SECONDS", 5, 1)
 WEATHER_MAX_RETRIES = env_int("WEATHER_MAX_RETRIES", 2)
+WEATHER_REFRESH_LOCK_SECONDS = env_int("WEATHER_REFRESH_LOCK_SECONDS", 30, 10)
+WEATHER_REFRESH_LOCK_WAIT_MILLISECONDS = env_int("WEATHER_REFRESH_LOCK_WAIT_MILLISECONDS", 500, 0)
+MAX_MONITORED_CITIES = env_int("MAX_MONITORED_CITIES", 100, 1)
+MAX_REFRESH_DISPATCH_BATCH = env_int("MAX_REFRESH_DISPATCH_BATCH", 50, 1)
+MAX_WEBSOCKET_SUBSCRIPTIONS = env_int("MAX_WEBSOCKET_SUBSCRIPTIONS", 2, 1)
+MAX_WEBSOCKET_MESSAGE_BYTES = env_int("MAX_WEBSOCKET_MESSAGE_BYTES", 4096, 256)
+MAX_WEBSOCKET_MESSAGES_PER_MINUTE = env_int("MAX_WEBSOCKET_MESSAGES_PER_MINUTE", 60, 1)
 MAX_HISTORY_RANGE_DAYS = env_int("MAX_HISTORY_RANGE_DAYS", 31, 1)
 MAX_CSV_EXPORT_RANGE_DAYS = env_int("MAX_CSV_EXPORT_RANGE_DAYS", 90, 1)
 MAX_CSV_EXPORT_ROWS = env_int("MAX_CSV_EXPORT_ROWS", 50000, 1)
 AGENT_MAX_TOOL_ITERATIONS = env_int("AGENT_MAX_TOOL_ITERATIONS", 5, 1)
-
+LLM_MODEL = os.getenv("LLM_MODEL", "gemini/gemini-2.5-flash").strip()
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
+GROQ_API_KEY = os.getenv("GROQ_API_KEY", "").strip()
+GOOGLE_APPLICATION_CREDENTIALS = os.getenv("GOOGLE_APPLICATION_CREDENTIALS", "").strip()
+GOOGLE_CLOUD_PROJECT = os.getenv("GOOGLE_CLOUD_PROJECT", "").strip()
+GOOGLE_CLOUD_LOCATION = os.getenv("GOOGLE_CLOUD_LOCATION", "").strip()
+AGENT_TIMEOUT_SECONDS = env_int("AGENT_TIMEOUT_SECONDS", 30, 1)
+AGENT_LLM_REQUEST_TIMEOUT_SECONDS = env_int("AGENT_LLM_REQUEST_TIMEOUT_SECONDS", 20, 1)
+AGENT_MAX_RETRIES = env_int("AGENT_MAX_RETRIES", 1, 0)
+AGENT_MAX_OUTPUT_TOKENS = env_int("AGENT_MAX_OUTPUT_TOKENS", 600, 1)
+AGENT_MAX_OUTPUT_CHARS = env_int("AGENT_MAX_OUTPUT_CHARS", 4000, 100)
+AGENT_MAX_CONTEXT_MESSAGES = env_int("AGENT_MAX_CONTEXT_MESSAGES", 12, 2)
+AGENT_MAX_TOOL_CALLS = env_int("AGENT_MAX_TOOL_CALLS", 8, 1)
+AGENT_MAX_INPUT_CHARS = env_int("AGENT_MAX_INPUT_CHARS", 4000, 1)
+AGENT_MAX_REQUEST_BYTES = env_int("AGENT_MAX_REQUEST_BYTES", 8192, 256)
+AGENT_MAX_PAGE_SIZE = env_int("AGENT_MAX_PAGE_SIZE", 50, 1)
+AGENT_REQUESTS_PER_MINUTE = env_int("AGENT_REQUESTS_PER_MINUTE", 8, 1)
+WEATHER_SCHEDULED_REFRESH_ENABLED = env_bool("WEATHER_SCHEDULED_REFRESH_ENABLED", True)

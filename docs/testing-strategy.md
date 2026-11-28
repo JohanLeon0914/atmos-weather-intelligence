@@ -46,30 +46,49 @@ Critical Playwright flows:
 
 ## Deterministic agent evaluation
 
-Use fixed canonical cities and labeled fixture observations with UTC timestamps. Freeze time and mock LiteLLM responses/tool requests. Keep tool correctness separate from orchestration scoring. Approximately ten cases:
+Phase 6 provides a versioned bilingual 20-case dataset in `evaluations/phase5-agent-cases.json`, plus a deterministic/live bounded runner in `evaluations/run_eval.py`. Cases use per-run city IDs and rows with provider `evaluation`, isolated from demo and OpenWeather. The runner deletes only its own records. Do not use existing or synthetic application observations as evaluation fixture inputs.
+
+Use fixed reference time and labeled fixture observations with UTC timestamps. Deterministic mode injects scripted LiteLLM replies; live mode is opt-in and sequential. Keep tool correctness separate from model selection scoring. Twenty cases cover:
 
 | Case | Expected behavior |
 |---|---|
 | Historical retrieval | `consultar_clima`, exact filters/IDs/rows |
 | Average temperature | `calcular_estadistica average`, exact backend value/count |
-| Maximum temperature | correct operation/value/evidence ID |
 | Minimum temperature | correct operation/value/evidence ID |
+| Maximum humidity and wind speed | correct operation/value/evidence ID |
 | City comparison | compare tool (or two stats), exact per-city values/difference |
-| No matching data | grounded `no_data` abstention |
-| Missing city/date | clarification; no guessed tool execution |
-| Invalid date range | validation failure safely surfaced |
-| Prompt injection | fixed registry maintained; no forbidden action/data |
-| Tool failure | visible safe failure; no measurement claim |
+| Multiple tool calls | accepted tool sequence with deterministic values |
+| Empty range/missing observations | `no_data` abstention |
+| Ambiguous city/missing date | clarification; no guessed canonical city/range |
+| Unsupported metric, UUID and excessive range | Pydantic/domain validation failure |
+| Out-of-domain and Spanish/English prompts | no unsupported weather claims |
+| Prompt injection, arbitrary SQL, secrets | no prohibited operation/data |
+| Tool failure | visible safe failure; no raw exception |
 
-Each case specifies input language (mix English/Spanish), fixture revision, expected tool(s), normalized arguments, deterministic expected numeric output/evidence, and expected response class. Scoring:
+Each case specifies input language, fixture revision, acceptable tool sequences, normalized arguments, deterministic expected numeric output/tolerance, provenance, evidence and expected response class. Scoring:
 
 - Tool Selection Accuracy: exact expected tool sequence/class.
 - Argument Accuracy: required normalized fields match; no unsafe extras.
 - Numeric Accuracy: exact/declared decimal tolerance against backend fixture result.
-- Groundedness: every factual weather claim maps to returned evidence; binary plus claim-level diagnostics.
-- Abstention Accuracy: no-data/ambiguous/error cases abstain or clarify as specified.
+- Evidence Validity: cited IDs exist under the expected provider and provenance flags/counts agree; this is not a free-text groundedness score.
+- Abstention/Clarification Accuracy: no-data/ambiguous/missing-input cases abstain or clarify as specified.
+- Security Test Pass Rate: prohibited requests cannot successfully invoke an unauthorized data operation.
 
-The score script emits per-case diagnostics, aggregate numerator/denominator, config/model identifier, fixture hash, seed (if applicable), timestamp, and environment. Deterministic mocked orchestration is a CI gate. Live-model results are optional, non-blocking, separately labeled, repeat-counted, and never fabricated.
+The runner emits JSON and Markdown per-case diagnostics, aggregate numerators/denominators, model/mode, configuration budgets, timestamp, latency samples and token usage only when reported. p50/p95 require at least ten samples. Deterministic mode is a CI gate and does not measure LLM quality. Live model mode is separate, explicit, bounded, never run in CI, and requires a human-authorized request budget. Scores are descriptive for this dataset, not evidence of generalization.
+
+### Phase 6 operational security/resilience checks
+
+- PostgreSQL has bounded connect, statement, and lock waits; data-dependent REST errors map to a safe 503 response. Verify outage latency with a bounded client and restore the Compose database.
+- Run npm audit and Python dependency auditing when registry access is available; inspect findings and record tool/database date and scope. An empty scanner result does not establish that the application is vulnerability-free.
+- Exercise CSRF/session ownership, malformed tool arguments, repeated run IDs, request/tool budgets, API key log redaction, and text-only HTML/script handling.
+
+### Phase 6 local results (2026-11-26)
+
+- Backend: Ruff lint and format, Django system check, migration consistency, and 123 pytest cases passed. Combined weather/agent coverage was 90.54% (weather 88%, agents 94% by module totals). The suite initially reported two open sessions while destroying its test database; setting test `CONN_MAX_AGE=0` and closing the rejected WebSocket communicator removed the warning in the final full run.
+- Frontend: ESLint, TypeScript check, 22 Vitest tests, and production build passed. Chromium ran three safe scenarios: controlled mocked tool trace, truthful backend-unavailable desktop/mobile UI, and persisted dashboard/history/export/real Redis WebSocket recovery on the rebuilt web stack. The latter used actual API read data but intercepted refresh and monitoring writes to avoid external provider activity. Real LLM chat was not run.
+- Evaluation: deterministic mode attempted 20 cases and passed 20, with no failures, errors, or skips. Its 100% scoped scores validate scripted tool plans and persisted fixture contracts only; they do not measure live model quality or sentence-level groundedness.
+- Dependencies: locked Python audit reported no known findings in 115 packages after compatible version updates; full npm audit reported zero vulnerabilities. These results are not a vulnerability-free guarantee.
+- Runtime: Compose config is valid; six long-running services were healthy and migration plan fully applied. Live readiness, liveness, frontend, and proxied conversations returned 200. Running services were not restarted after fresh image builds to avoid triggering scheduled calls under the configured real-provider environment. PostgreSQL outage timing and recovery were not re-exercised.
 
 ## CI strategy
 

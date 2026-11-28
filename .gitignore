@@ -16,6 +16,8 @@ __pycache__/
 coverage.xml
 htmlcov/
 .venv/
+.venv-phase5/
+evaluations/reports/
 dist/
 build/
 *.egg-info/
