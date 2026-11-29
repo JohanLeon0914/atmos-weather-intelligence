@@ -3,7 +3,7 @@
 ## Submission details
 
 - Public GitHub repository: **replace with the published repository URL**. The configured origin URL is not confirmation that the repository is public.
-- YouTube demonstration video: **add the already-recorded video URL**. The candidate recorded the demo locally and covered the cloud design; another recording is not required.
+- YouTube demonstration video: [ATMOS technical demonstration](https://www.youtube.com/watch?v=fvb8MoXJh_0). The candidate recorded the demo locally and covered the cloud design; another recording is not required.
 - Verified assessment application: <https://atmos7-web-5xm2gbi7sa-uc.a.run.app>
 - Evaluator access: obtain the enabled Basic Authentication credential through the candidate and share it over a private channel. Do not add it to this file, the README, a commit, video, issue, or chat visible to evaluators.
 - Availability: through December 2, 2026, inclusive, Colombia time. Confirm any extension with the candidate before the scheduled retirement.
@@ -67,7 +67,7 @@ Before publication, confirm that origin is the intended assessment repository an
 ## Release-day checklist
 
 - [ ] Replace the repository URL placeholder after approved publication.
-- [ ] Add the already-recorded YouTube video URL.
+- [x] Add the already-recorded YouTube video URL.
 - [ ] Share evaluator credentials privately and test access with the evaluator.
 - [ ] Review project-scoped Billing; alerts are notifications, not a spending cap.
 - [ ] Verify the deployment deadline and coordinate any extension before retirement.

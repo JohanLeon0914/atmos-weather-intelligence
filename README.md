@@ -197,7 +197,7 @@ After the temporary deployment is retired, the local Docker Compose instructions
 See the [final submission checklist](docs/submission-checklist.md) for repository publication scope, security review, placeholders, and approval-gated Git commands.
 
 - [ ] Public GitHub repository: **add published repository URL**.
-- [ ] Recorded technical demonstration on YouTube: **add video URL**. The video has already been recorded; a new recording is not required.
+- [x] Recorded technical demonstration on YouTube: [ATMOS technical demonstration](https://www.youtube.com/watch?v=fvb8MoXJh_0). The video has already been recorded; a new recording is not required.
 - [x] Verified assessment application: <https://atmos7-web-5xm2gbi7sa-uc.a.run.app>.
 - [ ] Obtain evaluator credentials through the candidate; credentials are shared privately and are not in the repository.
 - [x] Deployment availability deadline documented: December 2, 2026, Colombia time.
