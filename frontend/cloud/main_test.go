@@ -2,6 +2,8 @@ package main
 
 import (
 	"context"
+	"crypto/tls"
+	"crypto/x509"
 	"fmt"
 	"net"
 	"net/http"
@@ -13,10 +15,36 @@ import (
 	"time"
 )
 
+func TestBackendTransportUsesHTTP1WithHTTP2CapableTLS(t *testing.T) {
+	upstream := httptest.NewUnstartedServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Proto != "HTTP/1.1" || r.TLS.NegotiatedProtocol != "http/1.1" {
+			t.Errorf("upstream protocol = %s, negotiated = %q", r.Proto, r.TLS.NegotiatedProtocol)
+		}
+		w.WriteHeader(http.StatusNoContent)
+	}))
+	upstream.EnableHTTP2 = true
+	upstream.TLS = &tls.Config{NextProtos: []string{"h2", "http/1.1"}}
+	upstream.StartTLS()
+	defer upstream.Close()
+
+	transport := backendTransport()
+	defer transport.CloseIdleConnections()
+	transport.TLSClientConfig.RootCAs = x509.NewCertPool()
+	transport.TLSClientConfig.RootCAs.AddCert(upstream.Certificate())
+	response, err := (&http.Client{Transport: transport, Timeout: 2 * time.Second}).Get(upstream.URL)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer response.Body.Close()
+	if response.StatusCode != http.StatusNoContent {
+		t.Errorf("upstream returned %d, want 204", response.StatusCode)
+	}
+}
+
 func TestGatewayAuthenticatesRequestsAndProxiesUpgrade(t *testing.T) {
 	const user, pass = "reviewer", "test-password-not-for-production"
 	upstream := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.Header.Get("Authorization") != "" || r.Header.Get("X-Serverless-Authorization") != "Bearer test-id-token" ||
+		if r.Header.Get("Authorization") != "Bearer test-id-token" || r.Header.Get("X-Serverless-Authorization") != "" ||
 			r.Header.Get("X-Forwarded-Proto") != "https" {
 			t.Errorf("unexpected upstream authentication or forwarding headers")
 		}

@@ -160,15 +160,15 @@ def test_city_name_ambiguity_requires_country_selection(agent_cities):
 def test_history_tool_returns_bounded_rows_and_ids(agent_cities):
     bogota, _ = agent_cities
     row = observation(bogota, temperature="12.30", humidity=44, wind="3.20")
-    result = ToolRegistry().execute(
+    normalized, result, _ = ToolRegistry().execute(
         "consultar_clima",
         {
             "city_name": "Bogotá",
-            "country_code": "CO",
             "limit": 5,
             "order": "asc",
         },
-    )[1]
+    )
+    assert normalized["country_code"] == "CO"
     assert result["status"] == "ok"
     assert result["data"]["observations"][0]["observation_id"] == row.id
     assert result["data"]["observation_count"] == 1
@@ -181,19 +181,19 @@ def test_city_comparison_returns_deterministic_difference(agent_cities):
     observation(bogota, temperature="20.00", humidity=50, wind="2.00")
     observation(london, temperature="11.25", humidity=70, wind="4.00")
     now = datetime.now(UTC)
-    result = ToolRegistry().execute(
+    normalized, result, _ = ToolRegistry().execute(
         "comparar_ciudades",
         {
             "city_1": "Bogota",
-            "country_code_1": "CO",
             "city_2": "London",
-            "country_code_2": "GB",
             "metric": "temperature_c",
             "operation": "average",
             "from_timestamp": (now - timedelta(days=1)).isoformat(),
             "to_timestamp": (now + timedelta(minutes=1)).isoformat(),
         },
-    )[1]
+    )
+    assert normalized["country_code_1"] == "CO"
+    assert normalized["country_code_2"] == "GB"
     assert result["status"] == "ok"
     assert result["data"]["difference_city_1_minus_city_2"] == "8.75"
     assert result["data"]["evidence"]["synthetic"] is True
@@ -220,9 +220,15 @@ def test_tool_registry_returns_structured_ambiguity_invalid_args_and_safe_failur
         provider="demo",
     )
     registry = ToolRegistry()
-    ambiguous = registry.execute("consultar_clima", {"city_name": "Bogota"})[1]
+    normalized, ambiguous, _ = registry.execute("consultar_clima", {"city_name": "Bogota"})
+    assert "country_code" not in normalized
     assert ambiguous["status"] == "clarification_required"
     assert {city["country_code"] for city in ambiguous["candidates"]} == {"CO", "US"}
+    explicit, result, _ = registry.execute(
+        "consultar_clima", {"city_name": "Bogota", "country_code": "us"}
+    )
+    assert explicit["country_code"] == "US"
+    assert result["data"]["city"]["country_code"] == "US"
     invalid = registry.execute(
         "calcular_estadistica", {"city_id": str(bogota.id), "sql": "select 1"}
     )[1]

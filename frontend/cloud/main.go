@@ -4,6 +4,7 @@ import (
 	"context"
 	"crypto/sha256"
 	"crypto/subtle"
+	"crypto/tls"
 	"encoding/base64"
 	"encoding/json"
 	"errors"
@@ -79,26 +80,38 @@ func (i *identity) get(ctx context.Context) (string, error) {
 
 type contextKey struct{}
 
-func gateway(target *url.URL, access credentials, static http.FileSystem, token func(context.Context) (string, error), scheme string) http.Handler {
+func backendTransport() *http.Transport {
 	transport := http.DefaultTransport.(*http.Transport).Clone()
 	transport.Proxy = nil
 	transport.ForceAttemptHTTP2 = false
+	transport.Protocols = new(http.Protocols)
+	transport.Protocols.SetHTTP1(true)
+	// Clone can inherit the default HTTP/2 TLS offer. Offer only HTTP/1.1 for Upgrade.
+	transport.TLSClientConfig = &tls.Config{
+		MinVersion: tls.VersionTLS12,
+		NextProtos: []string{"http/1.1"},
+	}
 	transport.ResponseHeaderTimeout = 90 * time.Second
+	return transport
+}
+
+func gateway(target *url.URL, access credentials, static http.FileSystem, token func(context.Context) (string, error), scheme string) http.Handler {
 	proxy := &httputil.ReverseProxy{
-		Transport: transport,
+		Transport: backendTransport(),
 		Rewrite: func(req *httputil.ProxyRequest) {
 			req.SetURL(target)
 			req.Out.Header.Del("Authorization")
 			req.Out.Header.Del("X-Serverless-Authorization")
-			req.Out.Header.Set("X-Serverless-Authorization", "Bearer "+req.In.Context().Value(contextKey{}).(string))
+			req.Out.Header.Set("Authorization", "Bearer "+req.In.Context().Value(contextKey{}).(string))
 			req.Out.Header.Set("X-Forwarded-Proto", "https")
 		},
 		ModifyResponse: func(res *http.Response) error {
 			res.Header.Set("Cache-Control", "private, no-store")
 			return nil
 		},
-		ErrorHandler: func(w http.ResponseWriter, _ *http.Request, _ error) {
-			log.Print("backend_proxy_unavailable")
+		ErrorHandler: func(w http.ResponseWriter, _ *http.Request, err error) {
+			// Report error types only. Transport errors can contain URLs or request details.
+			log.Printf("backend_proxy_unavailable category=%s type=%T cause=%T", transportFailure(err), err, errors.Unwrap(err))
 			http.Error(w, "Backend temporarily unavailable", http.StatusBadGateway)
 		},
 	}
@@ -158,6 +171,28 @@ func gateway(target *url.URL, access credentials, static http.FileSystem, token 
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
 		http.ServeContent(w, req, "index.html", time.Time{}, index)
 	})
+}
+
+func transportFailure(err error) string {
+	message := err.Error()
+	switch {
+	case errors.Is(err, io.EOF), errors.Is(err, io.ErrUnexpectedEOF):
+		return "eof"
+	case strings.Contains(message, "ContentLength"), strings.Contains(message, "Content-Length"):
+		return "content_length"
+	case strings.Contains(message, "closed Body"):
+		return "closed_body"
+	case strings.Contains(message, "transfer encoding"):
+		return "transfer_encoding"
+	case strings.Contains(message, "malformed HTTP"), strings.Contains(message, "malformed MIME"):
+		return "malformed_upstream"
+	case strings.Contains(message, "header"), strings.Contains(message, "Trailer"):
+		return "header"
+	case strings.Contains(message, "x509"), strings.Contains(message, "tls:"):
+		return "tls"
+	default:
+		return "other"
+	}
 }
 
 func main() {

@@ -1,0 +1,126 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img">
+  <title>Ingesta meteorológica y resiliencia</title>
+  <desc>El proveedor se consulta solo cuando hace falta y el presupuesto lo permite.</desc>
+  <defs>
+    <marker id="arrow64DCF3" viewBox="0 0 12 12" markerWidth="11" markerHeight="11" refX="11" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L12 6 L0 12 Z" fill="#64DCF3" />
+    </marker>
+    <marker id="arrow7EE5BF" viewBox="0 0 12 12" markerWidth="11" markerHeight="11" refX="11" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L12 6 L0 12 Z" fill="#7EE5BF" />
+    </marker>
+    <marker id="arrowFFD089" viewBox="0 0 12 12" markerWidth="11" markerHeight="11" refX="11" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L12 6 L0 12 Z" fill="#FFD089" />
+    </marker>
+    <marker id="arrowC6B4FF" viewBox="0 0 12 12" markerWidth="11" markerHeight="11" refX="11" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L12 6 L0 12 Z" fill="#C6B4FF" />
+    </marker>
+    <marker id="arrowABC0D9" viewBox="0 0 12 12" markerWidth="11" markerHeight="11" refX="11" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L12 6 L0 12 Z" fill="#ABC0D9" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1920" height="1080" rx="0" fill="#0B1426" stroke="#0B1426" />
+  <rect x="80" y="55" width="60" height="5" rx="0" fill="#64DCF3" stroke="#64DCF3" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="start" data-width="460" x="155" y="59.0" fill="#64DCF3">ATMOS  /  PRUEBA TÉCNICA</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="57" font-weight="700" text-anchor="start" data-width="1720" x="80" y="132.5" fill="#F4F8FF">Ingesta meteorológica y resiliencia</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="27" font-weight="400" text-anchor="start" data-width="1740" x="82" y="195.0" fill="#ABC0D9">El proveedor se consulta solo cuando hace falta y el presupuesto lo permite.</text>
+  <rect x="80" y="234" width="1760" height="2" rx="0" fill="#344C6D" stroke="#344C6D" />
+  <rect x="80" y="296" width="310" height="132" rx="18" fill="#14243D" stroke="#344C6D" />
+  <rect x="81" y="312" width="4" height="100" rx="0" fill="#64DCF3" stroke="#64DCF3" />
+  <rect x="104" y="316" width="37" height="34" rx="8" fill="#64DCF3" stroke="#64DCF3" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" data-width="37" x="122.5" y="333.0" fill="#182942">01</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="29" font-weight="700" text-anchor="start" data-width="218" x="154" y="333.5" fill="#F4F8FF">Entrada</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" data-width="263" x="105" y="375.0" fill="#ABC0D9">REST: dashboard / refresco</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" data-width="263" x="105" y="407.0" fill="#ABC0D9">Tarea programada</text>
+  <rect x="506" y="296" width="345" height="132" rx="18" fill="#14243D" stroke="#344C6D" />
+  <rect x="507" y="312" width="4" height="100" rx="0" fill="#64DCF3" stroke="#64DCF3" />
+  <rect x="530" y="316" width="37" height="34" rx="8" fill="#64DCF3" stroke="#64DCF3" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" data-width="37" x="548.5" y="333.0" fill="#182942">02</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="29" font-weight="700" text-anchor="start" data-width="253" x="580" y="333.5" fill="#F4F8FF">Lecturas iniciales</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="298" x="531" y="375.0" fill="#ABC0D9">Última fila en PostgreSQL</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="298" x="531" y="407.0" fill="#ABC0D9">Forzado: omite caché</text>
+  <rect x="981" y="296" width="369" height="132" rx="18" fill="#14243D" stroke="#344C6D" />
+  <rect x="982" y="312" width="4" height="100" rx="0" fill="#64DCF3" stroke="#64DCF3" />
+  <rect x="1005" y="316" width="37" height="34" rx="8" fill="#64DCF3" stroke="#64DCF3" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" data-width="37" x="1023.5" y="333.0" fill="#182942">03</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="29" font-weight="700" text-anchor="start" data-width="277" x="1055" y="333.5" fill="#F4F8FF">Redis + frescura</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="322" x="1006" y="375.0" fill="#ABC0D9">Caché: referencia a la fila</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="322" x="1006" y="407.0" fill="#ABC0D9">Fecha observada vs. TTL</text>
+  <rect x="1470" y="296" width="370" height="132" rx="18" fill="#14243D" stroke="#344C6D" />
+  <rect x="1471" y="312" width="4" height="100" rx="0" fill="#7EE5BF" stroke="#7EE5BF" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="29" font-weight="700" text-anchor="start" data-width="327" x="1495" y="333.5" fill="#F4F8FF">Reutilizar fila</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="323" x="1495" y="375.0" fill="#ABC0D9">Hit válido o fila reciente</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="323" x="1495" y="407.0" fill="#ABC0D9">Reportar antigüedad real</text>
+  <polyline stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow64DCF3)" points="390,362 506,362" fill="none" stroke="#64DCF3" />
+  <rect x="402" y="322" width="90" height="32" rx="4" fill="#0B1426" stroke="#0B1426" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" data-width="90" x="447.0" y="338.0" fill="#64DCF3">Entrada</text>
+  <polyline stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow64DCF3)" points="851,362 981,362" fill="none" stroke="#64DCF3" />
+  <rect x="856" y="322" width="120" height="32" rx="4" fill="#0B1426" stroke="#0B1426" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" data-width="120" x="916.0" y="338.0" fill="#64DCF3">No forzado</text>
+  <polyline stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow7EE5BF)" points="1350,362 1470,362" fill="none" stroke="#7EE5BF" />
+  <rect x="1350" y="320" width="120" height="32" rx="4" fill="#0B1426" stroke="#0B1426" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" data-width="120" x="1410.0" y="336.0" fill="#7EE5BF">Hit / fresca</text>
+  <rect x="80" y="537" width="358" height="145" rx="18" fill="#14243D" stroke="#344C6D" />
+  <rect x="81" y="553" width="4" height="113" rx="0" fill="#64DCF3" stroke="#64DCF3" />
+  <rect x="104" y="557" width="37" height="34" rx="8" fill="#64DCF3" stroke="#64DCF3" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" data-width="37" x="122.5" y="574.0" fill="#182942">04</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="29" font-weight="700" text-anchor="start" data-width="266" x="154" y="574.5" fill="#F4F8FF">Lock por ciudad</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="311" x="105" y="616.0" fill="#ABC0D9">Releer tras adquirirlo</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="311" x="105" y="648.0" fill="#ABC0D9">Aplicar intervalo mínimo</text>
+  <rect x="554" y="537" width="342" height="145" rx="18" fill="#14243D" stroke="#344C6D" />
+  <rect x="555" y="553" width="4" height="113" rx="0" fill="#FFD089" stroke="#FFD089" />
+  <rect x="578" y="557" width="37" height="34" rx="8" fill="#FFD089" stroke="#FFD089" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" data-width="37" x="596.5" y="574.0" fill="#182942">05</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="29" font-weight="700" text-anchor="start" data-width="250" x="628" y="574.5" fill="#F4F8FF">OpenWeather</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="295" x="579" y="616.0" fill="#ABC0D9">HTTP con presupuesto</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="295" x="579" y="648.0" fill="#ABC0D9">Normalizar y validar</text>
+  <rect x="1012" y="537" width="358" height="145" rx="18" fill="#14243D" stroke="#344C6D" />
+  <rect x="1013" y="553" width="4" height="113" rx="0" fill="#7EE5BF" stroke="#7EE5BF" />
+  <rect x="1036" y="557" width="37" height="34" rx="8" fill="#7EE5BF" stroke="#7EE5BF" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" data-width="37" x="1054.5" y="574.0" fill="#182942">06</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="29" font-weight="700" text-anchor="start" data-width="266" x="1086" y="574.5" fill="#F4F8FF">Persistir</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="22" font-weight="400" text-anchor="start" data-width="311" x="1037" y="616.0" fill="#ABC0D9">Ciudad, proveedor, timestamp</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="22" font-weight="400" text-anchor="start" data-width="311" x="1037" y="648.0" fill="#ABC0D9">Unicidad · transacción corta</text>
+  <rect x="1486" y="537" width="354" height="145" rx="18" fill="#14243D" stroke="#344C6D" />
+  <rect x="1487" y="553" width="4" height="113" rx="0" fill="#7EE5BF" stroke="#7EE5BF" />
+  <rect x="1510" y="557" width="37" height="34" rx="8" fill="#7EE5BF" stroke="#7EE5BF" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" data-width="37" x="1528.5" y="574.0" fill="#182942">07</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" font-weight="700" text-anchor="start" data-width="262" x="1560" y="574.5" fill="#F4F8FF">Caché y WebSocket</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="22" font-weight="400" text-anchor="start" data-width="307" x="1511" y="616.0" fill="#ABC0D9">Actualizar referencia</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="22" font-weight="400" text-anchor="start" data-width="307" x="1511" y="648.0" fill="#ABC0D9">Evento poscommit en inserción</text>
+  <polyline stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow64DCF3)" points="1165,428 1165,477 260,477 260,537" fill="none" stroke="#64DCF3" />
+  <rect x="768" y="461" width="250" height="32" rx="4" fill="#0B1426" stroke="#0B1426" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" data-width="250" x="893.0" y="477.0" fill="#64DCF3">Hace falta refrescar</text>
+  <polyline stroke-width="3" stroke-linejoin="round" marker-end="url(#arrowABC0D9)" points="678,428 678,477" fill="none" stroke="#ABC0D9" />
+  <rect x="554" y="434" width="108" height="32" rx="4" fill="#0B1426" stroke="#0B1426" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" data-width="108" x="608.0" y="450.0" fill="#ABC0D9">Forzado</text>
+  <polyline stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow64DCF3)" points="438,608 554,608" fill="none" stroke="#64DCF3" />
+  <rect x="447" y="570" width="98" height="32" rx="4" fill="#0B1426" stroke="#0B1426" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" data-width="98" x="496.0" y="586.0" fill="#64DCF3">Elegible</text>
+  <polyline stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow7EE5BF)" points="896,608 1012,608" fill="none" stroke="#7EE5BF" />
+  <rect x="909" y="570" width="90" height="32" rx="4" fill="#0B1426" stroke="#0B1426" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" data-width="90" x="954.0" y="586.0" fill="#7EE5BF">Válida</text>
+  <polyline stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow7EE5BF)" points="1370,608 1486,608" fill="none" stroke="#7EE5BF" />
+  <rect x="1372" y="570" width="110" height="32" rx="4" fill="#0B1426" stroke="#0B1426" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" data-width="110" x="1427.0" y="586.0" fill="#7EE5BF">Guardada</text>
+  <rect x="459" y="785" width="527" height="120" rx="18" fill="#14243D" stroke="#344C6D" />
+  <rect x="460" y="801" width="4" height="88" rx="0" fill="#FFD089" stroke="#FFD089" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="29" font-weight="700" text-anchor="start" data-width="484" x="484" y="822.5" fill="#F4F8FF">Fallback en PostgreSQL</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="480" x="484" y="864.0" fill="#ABC0D9">Última fila del mismo proveedor · is_stale</text>
+  <rect x="1190" y="785" width="650" height="120" rx="18" fill="#14243D" stroke="#344C6D" />
+  <rect x="1191" y="801" width="4" height="88" rx="0" fill="#FFD089" stroke="#FFD089" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="29" font-weight="700" text-anchor="start" data-width="607" x="1215" y="822.5" fill="#F4F8FF">Sin fila persistida</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="603" x="1215" y="864.0" fill="#ABC0D9">HTTP 503 con mensaje y código de error seguros</text>
+  <polyline stroke-width="3" stroke-linejoin="round" marker-end="url(#arrowFFD089)" stroke-dasharray="9 7" points="260,682 260,845 459,845" fill="none" stroke="#FFD089" />
+  <rect x="263" y="805" width="188" height="32" rx="4" fill="#0B1426" stroke="#0B1426" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" data-width="188" x="357.0" y="821.0" fill="#FFD089">Sin coordinación</text>
+  <polyline stroke-width="3" stroke-linejoin="round" marker-end="url(#arrowFFD089)" stroke-dasharray="9 7" points="727,682 727,785" fill="none" stroke="#FFD089" />
+  <rect x="740" y="713" width="179" height="32" rx="4" fill="#0B1426" stroke="#0B1426" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" data-width="179" x="829.5" y="729.0" fill="#FFD089">Error upstream</text>
+  <polyline stroke-width="3" stroke-linejoin="round" marker-end="url(#arrowFFD089)" stroke-dasharray="9 7" points="986,844 1190,844" fill="none" stroke="#FFD089" />
+  <rect x="1025" y="804" width="124" height="32" rx="4" fill="#0B1426" stroke="#0B1426" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" data-width="124" x="1087.0" y="820.0" fill="#FFD089">Sin datos</text>
+  <rect x="80" y="956" width="1760" height="75" rx="14" fill="#182B45" stroke="#344C6D" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start" data-width="245" x="106" y="992.5" fill="#64DCF3">DECISIÓN TÉCNICA</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="1460" x="350" y="992.5" fill="#F4F8FF">Cache-aside y lock contra ráfagas. Si falla Redis, se omite la caché y se bloquea la salida a OpenWeather.</text>
+</svg>

@@ -1,0 +1,128 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="07-testing-evaluation" name="Pruebas y evaluación">
+    <mxGraphModel page="1" pageScale="1" pageWidth="1920" pageHeight="1080" grid="0" guides="1" connect="1" arrows="1" background="#0B1426">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#0B1426;strokeColor=#0B1426;dashed=0;fillOpacity=100;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="0" y="0" width="1920" height="1080" />
+        </mxCell>
+        <mxCell id="3" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#64DCF3;strokeColor=#64DCF3;dashed=0;fillOpacity=100;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="80" y="55" width="60" height="5" />
+        </mxCell>
+        <mxCell id="4" value="ATMOS  /  PRUEBA TÉCNICA" style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=21;fontColor=#64DCF3;fontStyle=1;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="155" y="42" width="460" height="34" />
+        </mxCell>
+        <mxCell id="5" value="Pruebas y evaluación" style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=57;fontColor=#F4F8FF;fontStyle=1;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="80" y="94" width="1720" height="77" />
+        </mxCell>
+        <mxCell id="6" value="Evidencia registrada · regresión local de Fase 7.1 y evaluación de Fase 6.3." style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=27;fontColor=#ABC0D9;fontStyle=0;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="82" y="174" width="1740" height="42" />
+        </mxCell>
+        <mxCell id="7" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#344C6D;strokeColor=#344C6D;dashed=0;fillOpacity=100;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="80" y="234" width="1760" height="2" />
+        </mxCell>
+        <mxCell id="8" value="" style="rounded=1;absoluteArcSize=1;arcSize=18;fillColor=#14243D;strokeColor=#344C6D;dashed=0;fillOpacity=100;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="80" y="280" width="560" height="235" />
+        </mxCell>
+        <mxCell id="9" value="01   Backend" style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=25;fontColor=#64DCF3;fontStyle=1;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="106" y="301" width="500" height="32" />
+        </mxCell>
+        <mxCell id="10" value="140" style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=96;fontColor=#F4F8FF;fontStyle=1;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="104" y="339" width="510" height="110" />
+        </mxCell>
+        <mxCell id="11" value="PostgreSQL + Redis" style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=26;fontColor=#ABC0D9;fontStyle=0;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="106" y="457" width="500" height="37" />
+        </mxCell>
+        <mxCell id="12" value="" style="rounded=1;absoluteArcSize=1;arcSize=18;fillColor=#14243D;strokeColor=#344C6D;dashed=0;fillOpacity=100;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="680" y="280" width="560" height="235" />
+        </mxCell>
+        <mxCell id="13" value="02   Frontend" style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=25;fontColor=#64DCF3;fontStyle=1;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="706" y="301" width="500" height="32" />
+        </mxCell>
+        <mxCell id="14" value="22" style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=96;fontColor=#F4F8FF;fontStyle=1;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="704" y="339" width="510" height="110" />
+        </mxCell>
+        <mxCell id="15" value="Vitest · lint y tipos aparte" style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=26;fontColor=#ABC0D9;fontStyle=0;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="706" y="457" width="500" height="37" />
+        </mxCell>
+        <mxCell id="16" value="" style="rounded=1;absoluteArcSize=1;arcSize=18;fillColor=#14243D;strokeColor=#344C6D;dashed=0;fillOpacity=100;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1280" y="280" width="560" height="235" />
+        </mxCell>
+        <mxCell id="17" value="03   Cobertura" style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=25;fontColor=#64DCF3;fontStyle=1;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1306" y="301" width="500" height="32" />
+        </mxCell>
+        <mxCell id="18" value="90 %" style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=96;fontColor=#F4F8FF;fontStyle=1;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1304" y="339" width="510" height="110" />
+        </mxCell>
+        <mxCell id="19" value="Combinada: weather + agents" style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=26;fontColor=#ABC0D9;fontStyle=0;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1306" y="457" width="500" height="37" />
+        </mxCell>
+        <mxCell id="20" value="" style="rounded=1;absoluteArcSize=1;arcSize=18;fillColor=#14243D;strokeColor=#344C6D;dashed=0;fillOpacity=100;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="80" y="553" width="850" height="161" />
+        </mxCell>
+        <mxCell id="21" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#7EE5BF;strokeColor=#7EE5BF;dashed=0;fillOpacity=100;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="81" y="569" width="4" height="129" />
+        </mxCell>
+        <mxCell id="22" value="" style="rounded=1;absoluteArcSize=1;arcSize=8;fillColor=#7EE5BF;strokeColor=#7EE5BF;dashed=0;fillOpacity=100;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="104" y="573" width="37" height="34" />
+        </mxCell>
+        <mxCell id="23" value="04" style="text;html=0;align=center;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=18;fontColor=#182942;fontStyle=1;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="104" y="573" width="37" height="34" />
+        </mxCell>
+        <mxCell id="24" value="20/20 · Evaluación determinista" style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=29;fontColor=#F4F8FF;fontStyle=1;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="154" y="570" width="758" height="41" />
+        </mxCell>
+        <mxCell id="25" value="Gateway guionizado: contratos y lógica controlada" style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=24;fontColor=#ABC0D9;fontStyle=0;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="105" y="617" width="803" height="30" />
+        </mxCell>
+        <mxCell id="26" value="Casos aislados · dataset 2.0.0" style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=24;fontColor=#ABC0D9;fontStyle=0;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="105" y="649" width="803" height="30" />
+        </mxCell>
+        <mxCell id="27" value="" style="rounded=1;absoluteArcSize=1;arcSize=18;fillColor=#14243D;strokeColor=#344C6D;dashed=0;fillOpacity=100;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="990" y="553" width="850" height="161" />
+        </mxCell>
+        <mxCell id="28" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#FFD089;strokeColor=#FFD089;dashed=0;fillOpacity=100;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="991" y="569" width="4" height="129" />
+        </mxCell>
+        <mxCell id="29" value="" style="rounded=1;absoluteArcSize=1;arcSize=8;fillColor=#FFD089;strokeColor=#FFD089;dashed=0;fillOpacity=100;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1014" y="573" width="37" height="34" />
+        </mxCell>
+        <mxCell id="30" value="05" style="text;html=0;align=center;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=18;fontColor=#182942;fontStyle=1;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1014" y="573" width="37" height="34" />
+        </mxCell>
+        <mxCell id="31" value="11/20 · Evaluación con Groq" style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=29;fontColor=#F4F8FF;fontStyle=1;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1064" y="570" width="758" height="41" />
+        </mxCell>
+        <mxCell id="32" value="Modelo real: 9 casos fallidos · 0 errores upstream" style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=24;fontColor=#ABC0D9;fontStyle=0;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1015" y="617" width="803" height="30" />
+        </mxCell>
+        <mxCell id="33" value="Principal mejora: argumentos y rangos temporales" style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=24;fontColor=#ABC0D9;fontStyle=0;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1015" y="649" width="803" height="30" />
+        </mxCell>
+        <mxCell id="34" value="" style="rounded=1;absoluteArcSize=1;arcSize=18;fillColor=#14243D;strokeColor=#344C6D;dashed=0;fillOpacity=100;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="80" y="751" width="1760" height="168" />
+        </mxCell>
+        <mxCell id="35" value="INTEGRACIÓN Y LÍMITES" style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=22;fontColor=#64DCF3;fontStyle=1;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="105" y="767" width="1700" height="40" />
+        </mxCell>
+        <mxCell id="36" value="ASGI + Celery + Redis · Chromium: dashboard, CSV, reconexión y chat · Gateway con upstream simulado" style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=25;fontColor=#F4F8FF;fontStyle=0;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="105" y="814" width="1700" height="34" />
+        </mxCell>
+        <mxCell id="37" value="Muestra pequeña. La rúbrica penalizó tres llamadas inválidas omitidas. La validación del backend siguió activa." style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=23;fontColor=#ABC0D9;fontStyle=0;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="105" y="860" width="1700" height="33" />
+        </mxCell>
+        <mxCell id="38" value="" style="rounded=1;absoluteArcSize=1;arcSize=14;fillColor=#182B45;strokeColor=#344C6D;dashed=0;fillOpacity=100;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="80" y="956" width="1760" height="75" />
+        </mxCell>
+        <mxCell id="39" value="CALIDAD" style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=22;fontColor=#64DCF3;fontStyle=1;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="106" y="973" width="245" height="39" />
+        </mxCell>
+        <mxCell id="40" value="Los resultados negativos también se documentan." style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=24;fontColor=#F4F8FF;fontStyle=0;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="350" y="973" width="1460" height="39" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

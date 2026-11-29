@@ -1,0 +1,61 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img">
+  <title>Pruebas y evaluación</title>
+  <desc>Evidencia registrada · regresión local de Fase 7.1 y evaluación de Fase 6.3.</desc>
+  <defs>
+    <marker id="arrow64DCF3" viewBox="0 0 12 12" markerWidth="11" markerHeight="11" refX="11" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L12 6 L0 12 Z" fill="#64DCF3" />
+    </marker>
+    <marker id="arrow7EE5BF" viewBox="0 0 12 12" markerWidth="11" markerHeight="11" refX="11" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L12 6 L0 12 Z" fill="#7EE5BF" />
+    </marker>
+    <marker id="arrowFFD089" viewBox="0 0 12 12" markerWidth="11" markerHeight="11" refX="11" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L12 6 L0 12 Z" fill="#FFD089" />
+    </marker>
+    <marker id="arrowC6B4FF" viewBox="0 0 12 12" markerWidth="11" markerHeight="11" refX="11" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L12 6 L0 12 Z" fill="#C6B4FF" />
+    </marker>
+    <marker id="arrowABC0D9" viewBox="0 0 12 12" markerWidth="11" markerHeight="11" refX="11" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L12 6 L0 12 Z" fill="#ABC0D9" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1920" height="1080" rx="0" fill="#0B1426" stroke="#0B1426" />
+  <rect x="80" y="55" width="60" height="5" rx="0" fill="#64DCF3" stroke="#64DCF3" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="start" data-width="460" x="155" y="59.0" fill="#64DCF3">ATMOS  /  PRUEBA TÉCNICA</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="57" font-weight="700" text-anchor="start" data-width="1720" x="80" y="132.5" fill="#F4F8FF">Pruebas y evaluación</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="27" font-weight="400" text-anchor="start" data-width="1740" x="82" y="195.0" fill="#ABC0D9">Evidencia registrada · regresión local de Fase 7.1 y evaluación de Fase 6.3.</text>
+  <rect x="80" y="234" width="1760" height="2" rx="0" fill="#344C6D" stroke="#344C6D" />
+  <rect x="80" y="280" width="560" height="235" rx="18" fill="#14243D" stroke="#344C6D" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start" data-width="500" x="106" y="317.0" fill="#64DCF3">01   Backend</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="96" font-weight="700" text-anchor="start" data-width="510" x="104" y="394.0" fill="#F4F8FF">140</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" font-weight="400" text-anchor="start" data-width="500" x="106" y="475.5" fill="#ABC0D9">PostgreSQL + Redis</text>
+  <rect x="680" y="280" width="560" height="235" rx="18" fill="#14243D" stroke="#344C6D" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start" data-width="500" x="706" y="317.0" fill="#64DCF3">02   Frontend</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="96" font-weight="700" text-anchor="start" data-width="510" x="704" y="394.0" fill="#F4F8FF">22</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" font-weight="400" text-anchor="start" data-width="500" x="706" y="475.5" fill="#ABC0D9">Vitest · lint y tipos aparte</text>
+  <rect x="1280" y="280" width="560" height="235" rx="18" fill="#14243D" stroke="#344C6D" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start" data-width="500" x="1306" y="317.0" fill="#64DCF3">03   Cobertura</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="96" font-weight="700" text-anchor="start" data-width="510" x="1304" y="394.0" fill="#F4F8FF">90 %</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" font-weight="400" text-anchor="start" data-width="500" x="1306" y="475.5" fill="#ABC0D9">Combinada: weather + agents</text>
+  <rect x="80" y="553" width="850" height="161" rx="18" fill="#14243D" stroke="#344C6D" />
+  <rect x="81" y="569" width="4" height="129" rx="0" fill="#7EE5BF" stroke="#7EE5BF" />
+  <rect x="104" y="573" width="37" height="34" rx="8" fill="#7EE5BF" stroke="#7EE5BF" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" data-width="37" x="122.5" y="590.0" fill="#182942">04</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="29" font-weight="700" text-anchor="start" data-width="758" x="154" y="590.5" fill="#F4F8FF">20/20 · Evaluación determinista</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="803" x="105" y="632.0" fill="#ABC0D9">Gateway guionizado: contratos y lógica controlada</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="803" x="105" y="664.0" fill="#ABC0D9">Casos aislados · dataset 2.0.0</text>
+  <rect x="990" y="553" width="850" height="161" rx="18" fill="#14243D" stroke="#344C6D" />
+  <rect x="991" y="569" width="4" height="129" rx="0" fill="#FFD089" stroke="#FFD089" />
+  <rect x="1014" y="573" width="37" height="34" rx="8" fill="#FFD089" stroke="#FFD089" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" data-width="37" x="1032.5" y="590.0" fill="#182942">05</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="29" font-weight="700" text-anchor="start" data-width="758" x="1064" y="590.5" fill="#F4F8FF">11/20 · Evaluación con Groq</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="803" x="1015" y="632.0" fill="#ABC0D9">Modelo real: 9 casos fallidos · 0 errores upstream</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="803" x="1015" y="664.0" fill="#ABC0D9">Principal mejora: argumentos y rangos temporales</text>
+  <rect x="80" y="751" width="1760" height="168" rx="18" fill="#14243D" stroke="#344C6D" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start" data-width="1700" x="105" y="787.0" fill="#64DCF3">INTEGRACIÓN Y LÍMITES</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="25" font-weight="400" text-anchor="start" data-width="1700" x="105" y="831.0" fill="#F4F8FF">ASGI + Celery + Redis · Chromium: dashboard, CSV, reconexión y chat · Gateway con upstream simulado</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="23" font-weight="400" text-anchor="start" data-width="1700" x="105" y="876.5" fill="#ABC0D9">Muestra pequeña. La rúbrica penalizó tres llamadas inválidas omitidas. La validación del backend siguió activa.</text>
+  <rect x="80" y="956" width="1760" height="75" rx="14" fill="#182B45" stroke="#344C6D" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start" data-width="245" x="106" y="992.5" fill="#64DCF3">CALIDAD</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="1460" x="350" y="992.5" fill="#F4F8FF">Los resultados negativos también se documentan.</text>
+</svg>

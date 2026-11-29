@@ -1,5 +1,7 @@
 # Phase 7.1 cost approval
 
+Historical planning estimate. The approved dates, project budget, and deployed operating record are in [Phase 7.2](phase-7.2.md).
+
 Region: **Iowa, us-central1**. USD list prices, 30-day planning month, before taxes or credits. No billing account or promotional eligibility was verified. Request approval for an expected **about $14 for seven days**, with a **$25 operating envelope** and a mandatory review at $20. The envelope is an operator decision, not a technical spending cap.
 
 | Resource or assumption | USD per hour, averaged | Per day | 30 days | Seven days |

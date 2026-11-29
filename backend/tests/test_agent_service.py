@@ -1,3 +1,4 @@
+import json
 from datetime import UTC, datetime, timedelta
 
 import pytest
@@ -44,7 +45,6 @@ def test_orchestration_executes_tool_and_persists_sanitized_evidence():
                         "calcular_estadistica",
                         {
                             "city_name": "Bogota",
-                            "country_code": "CO",
                             "metric": "temperature_c",
                             "operation": "average",
                             "from_timestamp": (now - timedelta(days=1)).isoformat(),
@@ -66,8 +66,11 @@ def test_orchestration_executes_tool_and_persists_sanitized_evidence():
     assert "Private reasoning" not in result["assistant_message"].content
     trace = ToolCall.objects.get(agent_run=run)
     assert trace.status == ToolCall.Status.SUCCEEDED
+    assert trace.validated_arguments["country_code"] == "CO"
     assert trace.sanitized_result["data"]["evidence"]["synthetic"] is True
     assert len(gateway.calls) == 2
+    tool_call = gateway.calls[1]["messages"][-2]["tool_calls"][0]
+    assert json.loads(tool_call["function"]["arguments"])["country_code"] == "CO"
 
 
 @pytest.mark.django_db
@@ -183,6 +186,72 @@ def test_date_prompt_does_not_assume_city_or_metric():
     assert statistic_date_prompt("average in Bogota", spanish=False) is None
     assert statistic_date_prompt("average temperature in unknown city", spanish=False) is None
     assert statistic_date_prompt("average temperature in London and Bogota", spanish=False) is None
+
+
+@pytest.mark.django_db
+@override_settings(WEATHER_PROVIDER="demo", AGENT_MAX_TOOL_ITERATIONS=1)
+def test_recent_hours_are_resolved_even_when_model_omits_the_dates():
+    now = datetime.now(UTC)
+    for name, temperature in (("cucuta", "28.50"), ("bucaramanga", "24.50")):
+        WeatherData.objects.create(
+            city=City.objects.get(normalized_name=name, country_code="CO"),
+            temperature_c=temperature,
+            humidity_percent=60,
+            wind_speed_mps="2.00",
+            timestamp=now - timedelta(hours=1),
+            provider="demo",
+        )
+    conversation = Conversation.objects.create(session_digest="h" * 64)
+    user = Message.objects.create(
+        conversation=conversation,
+        role="user",
+        content="Compara la temperatura promedio de Cúcuta y Bucaramanga en las últimas 24 horas",
+    )
+    run = AgentRun.objects.create(
+        conversation=conversation, input_message=user, model_identifier="fake"
+    )
+    gateway = FakeLLMGateway(
+        [
+            LLMReply(
+                tool_calls=[
+                    RequestedTool(
+                        "call",
+                        "comparar_ciudades",
+                        {
+                            "city_1": "cucuta",
+                            "city_2": "bucaramanga",
+                            "metric": "temperature_c",
+                            "operation": "average",
+                        },
+                    )
+                ]
+            )
+        ]
+    )
+    start = (user.created_at - timedelta(hours=24)).isoformat()
+    end = user.created_at.isoformat()
+    result = AgentService(gateway=gateway).execute(conversation, user, run)
+    trace = ToolCall.objects.get(agent_run=run)
+    assert trace.validated_arguments["from_timestamp"] == start.replace("+00:00", "Z")
+    assert trace.validated_arguments["to_timestamp"] == end.replace("+00:00", "Z")
+    assert f"{start} to {end}" in gateway.calls[0]["messages"][0]["content"]
+    assert result["tool_results"][0]["data"]["difference_city_1_minus_city_2"] == "4.00"
+
+
+@pytest.mark.django_db
+def test_no_tool_for_misspelled_city_does_not_ask_for_an_existing_period():
+    conversation = Conversation.objects.create(session_digest="i" * 64)
+    question = (
+        "compara el promedio de temperatura entre cucuta y buscaramanga en las ultimas 24 horas"
+    )
+    user = Message.objects.create(conversation=conversation, role="user", content=question)
+    run = AgentRun.objects.create(
+        conversation=conversation, input_message=user, model_identifier="fake"
+    )
+    result = AgentService(gateway=FakeLLMGateway([LLMReply()])).execute(conversation, user, run)
+    assert result["assistant_message"].content.startswith("Ya tengo el período.")
+    assert "Revisa el nombre" in result["assistant_message"].content
+    assert result["tool_results"] == []
 
 
 @override_settings(LLM_MODEL="gemini/gemini-2.5-flash", GEMINI_API_KEY="")

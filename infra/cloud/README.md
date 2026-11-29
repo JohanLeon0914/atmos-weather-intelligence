@@ -1,6 +1,8 @@
-# Phase 7.1 deployment plan
+# Google Cloud deployment and operations
 
-Status: local preparation only. Phase 7.2 needs explicit authorization for the project, region, spending envelope, and teardown date. The commands below are for the approved deployment window.
+> **Current status:** Phase 7.2 deployed the temporary assessment environment to `atmos-516214` in `us-central1`. The public smoke-test results, verified resource settings, access instructions, cost estimate, and approved retirement procedure are recorded in [phase-7.2.md](phase-7.2.md). This file retains the architecture and operator runbook prepared in Phase 7.1.
+
+This is the prepared topology and deployment procedure. The approved temporary environment, current cost estimate, and operating record are in [Phase 7.2](phase-7.2.md).
 
 ## Topology
 
@@ -25,11 +27,11 @@ The gateway is the only public entry point. It checks Basic credentials before s
 
 Django runs one Uvicorn process per instance on port 8000, with 1 vCPU, 1 GiB RAM, concurrency 8, min 0 and a service-level max of 2. The static gateway uses port 8080, 1 vCPU, 512 MiB, concurrency 12, min 0 and max 2. Both use request-based billing and a 900-second timeout. HTTP/1.1 upstream supports upgrades. Browser reconnects use the existing backoff, resubscription and REST reconciliation. Redis Channels shares events across instances without session-affinity requirements. Connections consume concurrency and active compute on both services and may disconnect on timeout, deploy or scale events. Cloud Run startup uses TCP probes; use authenticated `/health/live/` and `/health/ready/` to check service and dependency health. PostgreSQL failure produces 503 readiness; Redis failure produces a degraded readiness response and stops provider calls. Close idle demo tabs. See [Cloud Run WebSockets](https://docs.cloud.google.com/run/docs/triggering/websockets).
 
-Cloud SQL uses zonal Enterprise `db-f1-micro`, 10 GiB SSD, daily backups (three retained), and deletion protection. Its externally addressed connector path requires the Cloud SQL Auth Proxy, IAM and database authentication; leave authorized networks empty. The application talks to the mounted Unix socket. No database port is exposed by the application. The lab has no HA SLA. A private-only database can replace this path when organization policies require it, after planning Private Service Access and the operator import route. Connect timeout and statement limits bound failures, and short-lived connections keep pressure on shared-core PostgreSQL low. See [Cloud SQL from Cloud Run](https://docs.cloud.google.com/sql/docs/postgres/connect-run).
+Cloud SQL uses zonal Enterprise `db-f1-micro`, 10 GiB SSD, one retained daily backup, and deletion protection. Its externally addressed connector path requires the Cloud SQL Auth Proxy, IAM and database authentication. Leave authorized networks empty. The application talks to the mounted Unix socket. The lab has no HA SLA. Connect timeout and statement limits bound failures, and short-lived connections keep pressure on shared-core PostgreSQL low. See [Cloud SQL from Cloud Run](https://docs.cloud.google.com/sql/docs/postgres/connect-run).
 
 Memorystore is Basic 1 GiB with AUTH and server TLS on a dedicated VPC. Backend and refresh use a `/26` subnet with Direct VPC egress for private ranges. Internet-bound provider requests retain standard Cloud Run egress. The design needs no connector VMs, Cloud NAT, external load balancer or public Redis port. Pin the Redis instance CA and use `noeviction` to protect accounting keys. Basic Redis can lose ephemeral state during a reset; pause external calls and reconcile counters after a reset before resuming. See [Memorystore TLS](https://docs.cloud.google.com/memorystore/docs/redis/manage-in-transit-encryption) and [Cloud Run networking](https://docs.cloud.google.com/run/docs/configuring/vpc-direct-vpc).
 
-Cloud Scheduler uses OAuth and can execute only the refresh Job. The Job uses a 240-second Redis batch lock, one task, zero retries, a 180-second process timeout, a 100-second work window and up to eight deduplicated cities per batch. It reuses production per-city locks, provider quotas, PostgreSQL idempotency and transaction-commit events. The cloud cron runs every 30 minutes; manual refresh still observes the 600-second per-city floor. Local Compose keeps Celery and Beat. The cloud Job does not run Celery.
+Cloud Scheduler uses OAuth and can execute only the refresh Job. The Job uses a 240-second Redis batch lock, one task, zero retries, a 180-second process timeout, a 100-second work window and up to eight deduplicated cities per batch. It reuses production per-city locks, provider quotas, PostgreSQL idempotency and transaction-commit events. The cloud cron runs every 30 minutes and uses active leases by default. Manual refresh observes the 600-second per-city floor. Local Compose keeps Celery and Beat.
 
 ## Environment and IAM
 
@@ -53,12 +55,14 @@ The deployer needs permission to enable APIs, configure the dedicated VPC, creat
 | `REDIS_URL` and `/secrets/redis/ca.pem` | Version-pinned secret URL and per-instance CA bundle |
 | `ATMOS_BACKEND_URL`, `ATMOS_ASSESSMENT_ACCESS` | API service HTTPS URL, plus gateway credential secret |
 | `WEATHER_PROVIDER`, `LLM_MODEL` | `openweather`, `groq/openai/gpt-oss-120b` |
-| `WEATHER_SCHEDULED_REFRESH_ENABLED`, `OPENWEATHER_PERMANENT_CITY_IDS` | Enabled for the Job only; six canonical IDs loaded at cutover |
+| `WEATHER_SCHEDULED_REFRESH_ENABLED`, `OPENWEATHER_PERMANENT_CITY_IDS` | Enabled for the Job only. Permanent city IDs are omitted for the temporary deployment. |
 | `OPENWEATHER_REQUEST_BUDGET_PER_MINUTE`, `OPENWEATHER_REQUEST_BUDGET_PER_MONTH` | 30, and 10,000 minus already consumed local attempts in that UTC month |
 
-## Phase 7.2 procedure after approval
+## Phase 7.2 deployment record
 
-1. Select the approved dedicated project and its existing authorized billing account. Create a $25 project-filtered budget alert with actual thresholds at 50%, 80%, and 100%, plus a forecast notification if available. Budget alerts report anomalies asynchronously and cannot stop spending. Treat $20 actual/forecast as an operator pause-and-review point and schedule teardown seven days after start.
+Provisioning was authorized and completed. Do not use the following historical pre-deployment sequence as evidence of current resource state; use the [Phase 7.2 verification record](phase-7.2.md) for actual deployed configuration and status.
+
+1. Select the approved dedicated project and its existing authorized billing account. Use the budget amount, thresholds, and retirement date recorded in [Phase 7.2](phase-7.2.md). Budget alerts report spending asynchronously.
 2. Install current `gcloud`, Docker, `uv`, PostgreSQL client tools and the Cloud SQL Auth Proxy on the operator workstation. Add these tools to the active PowerShell PATH and sign in using authorized operator access. From the repo root, define the explicitly approved project and create the resources:
 
    ```powershell
@@ -118,10 +122,10 @@ The deployer needs permission to enable APIs, configure the dedicated VPC, creat
    ```
 
    Compare exact row counts, SHA-256, canonical UUIDs and provider breakdown. Import is atomic and refuses a database with existing weather rows or a non-seed catalog. It reconciles migration-generated seed UUIDs and updates the observation sequence. Preserve the original source until cloud verification and teardown. Verify the Cloud SQL backup setting and at least one completed backup or protected export as appropriate. Use a larger statement timeout only in the isolated restore process if needed.
-6. Attach the OpenWeather key and run one private Job execution. Supply the six imported canonical UUIDs and the verified previous monthly count. Inspect the refresh execution result and provider, persistence and dependency logs before publishing.
+6. Attach the OpenWeather key and run one private Job execution. Supply the verified previous monthly count. The Job defaults to active leases and should exit promptly without work while the gateway is private and there are no active leases. After publication, verify one eligible refresh using a short-lived lease.
 
    ```powershell
-   .\infra\cloud\deploy.ps1 -Phase activate @approval -LocalCollectionStopped -SnapshotVerified -CarriedAttempts <count> -CityIds '<uuid1>,<uuid2>,<uuid3>,<uuid4>,<uuid5>,<uuid6>'
+   .\infra\cloud\deploy.ps1 -Phase activate @approval -LocalCollectionStopped -SnapshotVerified -CarriedAttempts <count>
    ```
 
 7. Verify private backend IAM and frontend with an operator Cloud Run identity upstream of the Basic gate. Use a scoped operator token via `X-Serverless-Authorization` at this stage and the Basic credential in `Authorization`; keep both out of command logs and screenshots. Verify authenticated readiness and unauthorized outside access. When the operator has checked persistence and healthy Redis, publish transport access to the gateway and create the authenticated schedule:

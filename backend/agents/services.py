@@ -3,6 +3,7 @@ import json
 import logging
 import re
 import time
+from datetime import datetime, timedelta
 
 from django.conf import settings
 from django.utils import timezone
@@ -20,6 +21,8 @@ SECRET_PATTERNS = (
     re.compile(r"\bAIza[0-9A-Za-z_-]{20,}\b"),
     re.compile(r"\bsk-[A-Za-z0-9_-]{16,}\b"),
 )
+RECENT_HOURS = re.compile(r"\b(?:ultimas?|last) ([0-9]{1,3}) (?:horas?|hours?)\b")
+WEATHER_TOOLS = {"consultar_clima", "calcular_estadistica", "comparar_ciudades"}
 
 SYSTEM_INSTRUCTIONS = """You are ATMOS, an assistant for historical weather observations.
 Use only the authorized tools and their persisted PostgreSQL results for weather facts.
@@ -68,7 +71,10 @@ def language_is_spanish(text: str) -> bool:
 
 def statistic_date_prompt(question: str, *, spanish: bool) -> str | None:
     """Ask for dates when the latest statistical request names one catalog city."""
-    words = re.findall(r"[^\W_]+", normalize_city_name(question))[:80]
+    normalized = normalize_city_name(question)
+    if RECENT_HOURS.search(normalized):
+        return None
+    words = re.findall(r"[^\W_]+", normalized)[:80]
     operations = {"promedio", "media", "average", "mean", "maximo", "maximum", "minimo", "minimum"}
     metrics = {"temperatura", "temperature", "humedad", "humidity", "viento", "wind"}
     if not operations.intersection(words) or not metrics.intersection(words):
@@ -87,6 +93,16 @@ def statistic_date_prompt(question: str, *, spanish: bool) -> str | None:
         if spanish
         else f"What date range should I use for {city}? For example, “the last 24 hours”."
     )
+
+
+def recent_hour_bounds(question: str, reference: datetime) -> dict[str, str]:
+    matches = RECENT_HOURS.findall(normalize_city_name(question))
+    if len(matches) != 1 or not 1 <= int(matches[0]) <= 31 * 24:
+        return {}
+    return {
+        "from_timestamp": (reference - timedelta(hours=int(matches[0]))).isoformat(),
+        "to_timestamp": reference.isoformat(),
+    }
 
 
 def response_for_results(results: list[dict], *, spanish: bool) -> str:
@@ -123,6 +139,12 @@ def response_for_results(results: list[dict], *, spanish: bool) -> str:
                     "Solo puedo responder con herramientas meteorológicas autorizadas."
                     if spanish
                     else "I can only answer weather questions with the authorized tools."
+                )
+            elif code == "city_not_found":
+                lines.append(
+                    "No encontré una de las ciudades en el catálogo. Revisa cómo está escrita."
+                    if spanish
+                    else "I could not find a requested city in the catalog. Check the spelling."
                 )
             else:
                 lines.append(
@@ -208,6 +230,12 @@ class AgentService:
         try:
             gateway = self.gateway or build_llm_gateway()
             messages = self._context(conversation)
+            hour_bounds = recent_hour_bounds(user_message.content, user_message.created_at)
+            if hour_bounds:
+                messages[0]["content"] += (
+                    "\nThe latest user message specifies this elapsed-hour range: "
+                    f"{hour_bounds['from_timestamp']} to {hour_bounds['to_timestamp']}."
+                )
             definitions = self.registry.definitions()
             calls_used = 0
             missing_statistic_dates = False
@@ -248,8 +276,15 @@ class AgentService:
                             0,
                         )
                     else:
+                        arguments = requested.arguments
+                        if (
+                            hour_bounds
+                            and requested.name in WEATHER_TOOLS
+                            and not any(arguments.get(key) for key in hour_bounds)
+                        ):
+                            arguments = {**arguments, **hour_bounds}
                         normalized, result, duration = self.registry.execute(
-                            requested.name, requested.arguments
+                            requested.name, arguments
                         )
                         if (
                             requested.name == "calcular_estadistica"
@@ -341,7 +376,13 @@ class AgentService:
                 answer = response_for_results([], spanish=spanish)
                 terminal_status = AgentRun.Status.COMPLETED
                 error_code = ""
-            if not results or (len(results) == 1 and missing_statistic_dates):
+            if hour_bounds and all(result.get("code") == "invalid_arguments" for result in results):
+                answer = (
+                    "Ya tengo el período. Revisa el nombre de cada ciudad y la métrica."
+                    if spanish
+                    else "I have the time range. Check each city name and the metric."
+                )
+            elif not results or (len(results) == 1 and missing_statistic_dates):
                 answer = statistic_date_prompt(user_message.content, spanish=spanish) or answer
             return self._finish(
                 run,

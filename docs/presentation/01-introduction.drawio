@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="01-introduction" name="ATMOS">
+    <mxGraphModel page="1" pageScale="1" pageWidth="1920" pageHeight="1080" grid="0" guides="1" connect="1" arrows="1" background="#0B1426">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#0B1426;strokeColor=#0B1426;dashed=0;fillOpacity=100;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="0" y="0" width="1920" height="1080" />
+        </mxCell>
+        <mxCell id="3" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#64DCF3;strokeColor=#64DCF3;dashed=0;fillOpacity=100;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="134" y="231" width="91" height="7" />
+        </mxCell>
+        <mxCell id="4" value="Prueba Técnica — Advanced Developer" style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=38;fontColor=#64DCF3;fontStyle=1;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="134" y="267" width="1550" height="58" />
+        </mxCell>
+        <mxCell id="5" value="ATMOS" style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=164;fontColor=#F4F8FF;fontStyle=1;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="128" y="344" width="1640" height="196" />
+        </mxCell>
+        <mxCell id="6" value="Weather Dashboard &amp; AI Agent" style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=59;fontColor=#F4F8FF;fontStyle=0;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="138" y="559" width="1560" height="81" />
+        </mxCell>
+        <mxCell id="7" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#344C6D;strokeColor=#344C6D;dashed=0;fillOpacity=100;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="138" y="719" width="1644" height="2" />
+        </mxCell>
+        <mxCell id="8" value="Full Stack · Real-Time · AI Agents · Google Cloud" style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=36;fontColor=#ABC0D9;fontStyle=0;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="138" y="756" width="1600" height="60" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

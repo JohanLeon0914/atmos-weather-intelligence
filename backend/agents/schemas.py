@@ -9,11 +9,21 @@ class ToolArgs(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
 
 
+COUNTRY_CODE_DESCRIPTION = (
+    "If the user specifies a country, use its two-letter code. Otherwise omit this "
+    "argument and let the backend resolve the city from the catalog."
+)
+
+
 class CityArgs(ToolArgs):
     city_id: UUID | None = None
     city_name: str | None = Field(default=None, min_length=2, max_length=120)
     country_code: str | None = Field(
-        default=None, min_length=2, max_length=2, pattern=r"^[A-Za-z]{2}$"
+        default=None,
+        min_length=2,
+        max_length=2,
+        pattern=r"^[A-Za-z]{2}$",
+        description=COUNTRY_CODE_DESCRIPTION,
     )
 
     @model_validator(mode="after")
@@ -71,10 +81,18 @@ class CompareArgs(DateRangeArgs):
     city_1: str = Field(min_length=2, max_length=120)
     city_2: str = Field(min_length=2, max_length=120)
     country_code_1: str | None = Field(
-        default=None, min_length=2, max_length=2, pattern=r"^[A-Za-z]{2}$"
+        default=None,
+        min_length=2,
+        max_length=2,
+        pattern=r"^[A-Za-z]{2}$",
+        description=COUNTRY_CODE_DESCRIPTION,
     )
     country_code_2: str | None = Field(
-        default=None, min_length=2, max_length=2, pattern=r"^[A-Za-z]{2}$"
+        default=None,
+        min_length=2,
+        max_length=2,
+        pattern=r"^[A-Za-z]{2}$",
+        description=COUNTRY_CODE_DESCRIPTION,
     )
     metric: Literal["temperature_c", "humidity_percent", "wind_speed_mps"]
     operation: Literal["average", "minimum", "maximum"]

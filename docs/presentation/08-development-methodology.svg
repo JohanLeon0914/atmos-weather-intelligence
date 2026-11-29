@@ -1,0 +1,88 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img">
+  <title>Desarrollo por fases</title>
+  <desc>Codex asistió la implementación. La revisión humana gobernó el avance.</desc>
+  <defs>
+    <marker id="arrow64DCF3" viewBox="0 0 12 12" markerWidth="11" markerHeight="11" refX="11" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L12 6 L0 12 Z" fill="#64DCF3" />
+    </marker>
+    <marker id="arrow7EE5BF" viewBox="0 0 12 12" markerWidth="11" markerHeight="11" refX="11" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L12 6 L0 12 Z" fill="#7EE5BF" />
+    </marker>
+    <marker id="arrowFFD089" viewBox="0 0 12 12" markerWidth="11" markerHeight="11" refX="11" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L12 6 L0 12 Z" fill="#FFD089" />
+    </marker>
+    <marker id="arrowC6B4FF" viewBox="0 0 12 12" markerWidth="11" markerHeight="11" refX="11" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L12 6 L0 12 Z" fill="#C6B4FF" />
+    </marker>
+    <marker id="arrowABC0D9" viewBox="0 0 12 12" markerWidth="11" markerHeight="11" refX="11" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L12 6 L0 12 Z" fill="#ABC0D9" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1920" height="1080" rx="0" fill="#0B1426" stroke="#0B1426" />
+  <rect x="80" y="55" width="60" height="5" rx="0" fill="#64DCF3" stroke="#64DCF3" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="start" data-width="460" x="155" y="59.0" fill="#64DCF3">ATMOS  /  PRUEBA TÉCNICA</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="57" font-weight="700" text-anchor="start" data-width="1720" x="80" y="132.5" fill="#F4F8FF">Desarrollo por fases</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="27" font-weight="400" text-anchor="start" data-width="1740" x="82" y="195.0" fill="#ABC0D9">Codex asistió la implementación. La revisión humana gobernó el avance.</text>
+  <rect x="80" y="234" width="1760" height="2" rx="0" fill="#344C6D" stroke="#344C6D" />
+  <rect x="80" y="317" width="469" height="142" rx="18" fill="#14243D" stroke="#344C6D" />
+  <rect x="81" y="333" width="4" height="110" rx="0" fill="#64DCF3" stroke="#64DCF3" />
+  <rect x="104" y="337" width="37" height="34" rx="8" fill="#64DCF3" stroke="#64DCF3" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" data-width="37" x="122.5" y="354.0" fill="#182942">01</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="29" font-weight="700" text-anchor="start" data-width="377" x="154" y="354.5" fill="#F4F8FF">Requisitos</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="422" x="105" y="396.0" fill="#ABC0D9">PDF de la prueba técnica</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="422" x="105" y="428.0" fill="#ABC0D9">Trazabilidad de entregables</text>
+  <rect x="728" y="317" width="465" height="142" rx="18" fill="#14243D" stroke="#344C6D" />
+  <rect x="729" y="333" width="4" height="110" rx="0" fill="#64DCF3" stroke="#64DCF3" />
+  <rect x="752" y="337" width="37" height="34" rx="8" fill="#64DCF3" stroke="#64DCF3" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" data-width="37" x="770.5" y="354.0" fill="#182942">02</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="29" font-weight="700" text-anchor="start" data-width="373" x="802" y="354.5" fill="#F4F8FF">Arquitectura y contratos</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="418" x="753" y="396.0" fill="#ABC0D9">ADRs de decisiones y alternativas</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="418" x="753" y="428.0" fill="#ABC0D9">Criterios de aceptación</text>
+  <rect x="1371" y="317" width="469" height="142" rx="18" fill="#14243D" stroke="#344C6D" />
+  <rect x="1372" y="333" width="4" height="110" rx="0" fill="#64DCF3" stroke="#64DCF3" />
+  <rect x="1395" y="337" width="37" height="34" rx="8" fill="#64DCF3" stroke="#64DCF3" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" data-width="37" x="1413.5" y="354.0" fill="#182942">03</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="27" font-weight="700" text-anchor="start" data-width="377" x="1445" y="354.5" fill="#F4F8FF">Implementación incremental</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="422" x="1396" y="396.0" fill="#ABC0D9">Codex propone y apoya cambios</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="422" x="1396" y="428.0" fill="#ABC0D9">Alcance acordado por fase</text>
+  <rect x="1371" y="648" width="469" height="142" rx="18" fill="#14243D" stroke="#344C6D" />
+  <rect x="1372" y="664" width="4" height="110" rx="0" fill="#7EE5BF" stroke="#7EE5BF" />
+  <rect x="1395" y="668" width="37" height="34" rx="8" fill="#7EE5BF" stroke="#7EE5BF" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" data-width="37" x="1413.5" y="685.0" fill="#182942">04</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="29" font-weight="700" text-anchor="start" data-width="377" x="1445" y="685.5" fill="#F4F8FF">Pruebas automatizadas</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="422" x="1396" y="727.0" fill="#ABC0D9">Regresión e integración</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="422" x="1396" y="759.0" fill="#ABC0D9">Evidencia en el registro de desarrollo</text>
+  <rect x="728" y="648" width="465" height="142" rx="18" fill="#14243D" stroke="#344C6D" />
+  <rect x="729" y="664" width="4" height="110" rx="0" fill="#7EE5BF" stroke="#7EE5BF" />
+  <rect x="752" y="668" width="37" height="34" rx="8" fill="#7EE5BF" stroke="#7EE5BF" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" data-width="37" x="770.5" y="685.0" fill="#182942">05</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="29" font-weight="700" text-anchor="start" data-width="373" x="802" y="685.5" fill="#F4F8FF">Revisión humana</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="418" x="753" y="727.0" fill="#ABC0D9">Contrastar resultados y límites</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="418" x="753" y="759.0" fill="#ABC0D9">Aprobar decisiones y alcance</text>
+  <rect x="80" y="648" width="469" height="142" rx="18" fill="#14243D" stroke="#344C6D" />
+  <rect x="81" y="664" width="4" height="110" rx="0" fill="#C6B4FF" stroke="#C6B4FF" />
+  <rect x="104" y="668" width="37" height="34" rx="8" fill="#C6B4FF" stroke="#C6B4FF" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" data-width="37" x="122.5" y="685.0" fill="#182942">06</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="29" font-weight="700" text-anchor="start" data-width="377" x="154" y="685.5" fill="#F4F8FF">Siguiente fase</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="422" x="105" y="727.0" fill="#ABC0D9">Avanzar con aprobación explícita</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="422" x="105" y="759.0" fill="#ABC0D9">Registrar pendientes</text>
+  <polyline stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow64DCF3)" points="549,383 728,383" fill="none" stroke="#64DCF3" />
+  <rect x="571" y="344" width="133" height="32" rx="4" fill="#0B1426" stroke="#0B1426" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" data-width="133" x="637.5" y="360.0" fill="#64DCF3">Trazar</text>
+  <polyline stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow64DCF3)" points="1193,383 1371,383" fill="none" stroke="#64DCF3" />
+  <rect x="1211" y="344" width="143" height="32" rx="4" fill="#0B1426" stroke="#0B1426" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" data-width="143" x="1282.5" y="360.0" fill="#64DCF3">Construir</text>
+  <polyline stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow7EE5BF)" points="1600,459 1600,648" fill="none" stroke="#7EE5BF" />
+  <rect x="1477" y="538" width="112" height="32" rx="4" fill="#0B1426" stroke="#0B1426" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" data-width="112" x="1533.0" y="554.0" fill="#7EE5BF">Verificar</text>
+  <polyline stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow7EE5BF)" points="1371,714 1193,714" fill="none" stroke="#7EE5BF" />
+  <rect x="1211" y="673" width="143" height="32" rx="4" fill="#0B1426" stroke="#0B1426" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" data-width="143" x="1282.5" y="689.0" fill="#7EE5BF">Revisar</text>
+  <polyline stroke-width="3" stroke-linejoin="round" marker-end="url(#arrowC6B4FF)" points="728,714 549,714" fill="none" stroke="#C6B4FF" />
+  <rect x="569" y="673" width="141" height="32" rx="4" fill="#0B1426" stroke="#0B1426" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" data-width="141" x="639.5" y="689.0" fill="#C6B4FF">Aprobar</text>
+  <rect x="80" y="956" width="1760" height="75" rx="14" fill="#182B45" stroke="#344C6D" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start" data-width="245" x="106" y="992.5" fill="#64DCF3">DECISIÓN TÉCNICA</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="1460" x="350" y="992.5" fill="#F4F8FF">Cada fase se cierra con evidencia, concesiones técnicas documentadas y revisión humana.</text>
+</svg>

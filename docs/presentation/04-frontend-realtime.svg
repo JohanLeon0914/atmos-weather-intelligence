@@ -1,0 +1,87 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img">
+  <title>Frontend y consistencia en tiempo real</title>
+  <desc>La caché no cambia la fuente de verdad.</desc>
+  <defs>
+    <marker id="arrow64DCF3" viewBox="0 0 12 12" markerWidth="11" markerHeight="11" refX="11" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L12 6 L0 12 Z" fill="#64DCF3" />
+    </marker>
+    <marker id="arrow7EE5BF" viewBox="0 0 12 12" markerWidth="11" markerHeight="11" refX="11" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L12 6 L0 12 Z" fill="#7EE5BF" />
+    </marker>
+    <marker id="arrowFFD089" viewBox="0 0 12 12" markerWidth="11" markerHeight="11" refX="11" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L12 6 L0 12 Z" fill="#FFD089" />
+    </marker>
+    <marker id="arrowC6B4FF" viewBox="0 0 12 12" markerWidth="11" markerHeight="11" refX="11" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L12 6 L0 12 Z" fill="#C6B4FF" />
+    </marker>
+    <marker id="arrowABC0D9" viewBox="0 0 12 12" markerWidth="11" markerHeight="11" refX="11" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L12 6 L0 12 Z" fill="#ABC0D9" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1920" height="1080" rx="0" fill="#0B1426" stroke="#0B1426" />
+  <rect x="80" y="55" width="60" height="5" rx="0" fill="#64DCF3" stroke="#64DCF3" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="start" data-width="460" x="155" y="59.0" fill="#64DCF3">ATMOS  /  PRUEBA TÉCNICA</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="57" font-weight="700" text-anchor="start" data-width="1720" x="80" y="132.5" fill="#F4F8FF">Frontend y consistencia en tiempo real</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="27" font-weight="400" text-anchor="start" data-width="1740" x="82" y="195.0" fill="#ABC0D9">La caché no cambia la fuente de verdad.</text>
+  <rect x="80" y="234" width="1760" height="2" rx="0" fill="#344C6D" stroke="#344C6D" />
+  <rect x="80" y="296" width="452" height="157" rx="18" fill="#14243D" stroke="#344C6D" />
+  <rect x="81" y="312" width="4" height="125" rx="0" fill="#64DCF3" stroke="#64DCF3" />
+  <rect x="104" y="316" width="37" height="34" rx="8" fill="#64DCF3" stroke="#64DCF3" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" data-width="37" x="122.5" y="333.0" fill="#182942">01</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="29" font-weight="700" text-anchor="start" data-width="360" x="154" y="333.5" fill="#F4F8FF">Componentes React</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="405" x="105" y="375.0" fill="#ABC0D9">Estado local: ciudad, fechas y página</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="405" x="105" y="407.0" fill="#ABC0D9">Dashboard, gráficos y tabla</text>
+  <rect x="725" y="296" width="496" height="157" rx="18" fill="#14243D" stroke="#344C6D" />
+  <rect x="726" y="312" width="4" height="125" rx="0" fill="#64DCF3" stroke="#64DCF3" />
+  <rect x="749" y="316" width="37" height="34" rx="8" fill="#64DCF3" stroke="#64DCF3" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" data-width="37" x="767.5" y="333.0" fill="#182942">02</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="29" font-weight="700" text-anchor="start" data-width="404" x="799" y="333.5" fill="#F4F8FF">TanStack Query</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="449" x="750" y="375.0" fill="#ABC0D9">Estado remoto: respuestas REST</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="449" x="750" y="407.0" fill="#ABC0D9">Caché separada por Query Key</text>
+  <rect x="1406" y="296" width="434" height="157" rx="18" fill="#14243D" stroke="#344C6D" />
+  <rect x="1407" y="312" width="4" height="125" rx="0" fill="#7EE5BF" stroke="#7EE5BF" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="29" font-weight="700" text-anchor="start" data-width="391" x="1431" y="333.5" fill="#F4F8FF">Django REST API</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="387" x="1431" y="375.0" fill="#ABC0D9">Dashboard agregado e historial</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="387" x="1431" y="407.0" fill="#ABC0D9">PostgreSQL como fuente de verdad</text>
+  <polyline stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow64DCF3)" marker-start="url(#arrow64DCF3)" points="532,368 725,368" fill="none" stroke="#64DCF3" />
+  <rect x="544" y="328" width="168" height="32" rx="4" fill="#0B1426" stroke="#0B1426" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" data-width="168" x="628.0" y="344.0" fill="#64DCF3">Filtros + datos</text>
+  <polyline stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow7EE5BF)" marker-start="url(#arrow7EE5BF)" points="1221,368 1406,368" fill="none" stroke="#7EE5BF" />
+  <rect x="1230" y="328" width="167" height="32" rx="4" fill="#0B1426" stroke="#0B1426" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" data-width="167" x="1313.5" y="344.0" fill="#7EE5BF">GET / respuesta</text>
+  <rect x="80" y="494" width="1760" height="110" rx="18" fill="#182B45" stroke="#344C6D" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="28" font-weight="700" text-anchor="start" data-width="580" x="104" y="526.5" fill="#64DCF3">Cada consulta tiene una identidad</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" font-weight="400" text-anchor="start" data-width="1720" x="104" y="572.5" fill="#F4F8FF">Dashboard: UUIDs ordenados, rango e intervalo  ·  Historial: UUID, rango, página y tamaño</text>
+  <rect x="80" y="689" width="452" height="155" rx="18" fill="#14243D" stroke="#344C6D" />
+  <rect x="81" y="705" width="4" height="123" rx="0" fill="#7EE5BF" stroke="#7EE5BF" />
+  <rect x="104" y="709" width="37" height="34" rx="8" fill="#7EE5BF" stroke="#7EE5BF" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" data-width="37" x="122.5" y="726.0" fill="#182942">03</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="29" font-weight="700" text-anchor="start" data-width="360" x="154" y="726.5" fill="#F4F8FF">WebSocket</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="405" x="105" y="768.0" fill="#ABC0D9">Suscripción por UUID de ciudad</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="405" x="105" y="800.0" fill="#ABC0D9">Reconexión con backoff y jitter</text>
+  <rect x="725" y="689" width="496" height="155" rx="18" fill="#14243D" stroke="#344C6D" />
+  <rect x="726" y="705" width="4" height="123" rx="0" fill="#7EE5BF" stroke="#7EE5BF" />
+  <rect x="749" y="709" width="37" height="34" rx="8" fill="#7EE5BF" stroke="#7EE5BF" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" data-width="37" x="767.5" y="726.0" fill="#182942">04</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="29" font-weight="700" text-anchor="start" data-width="404" x="799" y="726.5" fill="#F4F8FF">Validar y deduplicar</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="449" x="750" y="768.0" fill="#ABC0D9">ID del evento y de la observación</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="449" x="750" y="800.0" fill="#ABC0D9">Timestamp y desempate por ID</text>
+  <rect x="1406" y="689" width="434" height="155" rx="18" fill="#14243D" stroke="#344C6D" />
+  <rect x="1407" y="705" width="4" height="123" rx="0" fill="#64DCF3" stroke="#64DCF3" />
+  <rect x="1430" y="709" width="37" height="34" rx="8" fill="#64DCF3" stroke="#64DCF3" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" data-width="37" x="1448.5" y="726.0" fill="#182942">05</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="29" font-weight="700" text-anchor="start" data-width="342" x="1480" y="726.5" fill="#F4F8FF">Invalidar consultas</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="387" x="1431" y="768.0" fill="#ABC0D9">Agrupar eventos en 500 ms</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="387" x="1431" y="800.0" fill="#ABC0D9">Al confirmar suscripción: reconciliar</text>
+  <polyline stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow7EE5BF)" points="532,762 725,762" fill="none" stroke="#7EE5BF" />
+  <rect x="553" y="719" width="148" height="32" rx="4" fill="#0B1426" stroke="#0B1426" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" data-width="148" x="627.0" y="735.0" fill="#7EE5BF">Evento v1</text>
+  <polyline stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow7EE5BF)" points="1221,762 1406,762" fill="none" stroke="#7EE5BF" />
+  <rect x="1238" y="719" width="150" height="32" rx="4" fill="#0B1426" stroke="#0B1426" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" data-width="150" x="1313.0" y="735.0" fill="#7EE5BF">Señal válida</text>
+  <polyline stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow64DCF3)" points="1623,689 1623,647 973,647 973,604" fill="none" stroke="#64DCF3" />
+  <rect x="80" y="956" width="1760" height="75" rx="14" fill="#182B45" stroke="#344C6D" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start" data-width="245" x="106" y="992.5" fill="#64DCF3">DECISIÓN TÉCNICA</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="1460" x="350" y="992.5" fill="#F4F8FF">Los eventos no deben sobrescribir datos más recientes. Reconexión y reconciliación mediante REST.</text>
+</svg>

@@ -1,0 +1,106 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img">
+  <title>Agente con herramientas tipadas</title>
+  <desc>El modelo propone la herramienta. El backend valida y ejecuta.</desc>
+  <defs>
+    <marker id="arrow64DCF3" viewBox="0 0 12 12" markerWidth="11" markerHeight="11" refX="11" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L12 6 L0 12 Z" fill="#64DCF3" />
+    </marker>
+    <marker id="arrow7EE5BF" viewBox="0 0 12 12" markerWidth="11" markerHeight="11" refX="11" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L12 6 L0 12 Z" fill="#7EE5BF" />
+    </marker>
+    <marker id="arrowFFD089" viewBox="0 0 12 12" markerWidth="11" markerHeight="11" refX="11" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L12 6 L0 12 Z" fill="#FFD089" />
+    </marker>
+    <marker id="arrowC6B4FF" viewBox="0 0 12 12" markerWidth="11" markerHeight="11" refX="11" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L12 6 L0 12 Z" fill="#C6B4FF" />
+    </marker>
+    <marker id="arrowABC0D9" viewBox="0 0 12 12" markerWidth="11" markerHeight="11" refX="11" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L12 6 L0 12 Z" fill="#ABC0D9" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1920" height="1080" rx="0" fill="#0B1426" stroke="#0B1426" />
+  <rect x="80" y="55" width="60" height="5" rx="0" fill="#64DCF3" stroke="#64DCF3" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="start" data-width="460" x="155" y="59.0" fill="#64DCF3">ATMOS  /  PRUEBA TÉCNICA</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="57" font-weight="700" text-anchor="start" data-width="1720" x="80" y="132.5" fill="#F4F8FF">Agente con herramientas tipadas</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="27" font-weight="400" text-anchor="start" data-width="1740" x="82" y="195.0" fill="#ABC0D9">El modelo propone la herramienta. El backend valida y ejecuta.</text>
+  <rect x="80" y="234" width="1760" height="2" rx="0" fill="#344C6D" stroke="#344C6D" />
+  <rect stroke-dasharray="9 7" x="80" y="271" width="1368" height="639" rx="18" fill="#101D32" stroke="#344C6D" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start" data-width="530" x="103" y="299.5" fill="#64DCF3">LÍMITE DE CONFIANZA  /  APLICACIÓN</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start" data-width="300" x="1526" y="299.5" fill="#C6B4FF">PROVEEDOR EXTERNO</text>
+  <rect x="105" y="350" width="350" height="135" rx="18" fill="#14243D" stroke="#344C6D" />
+  <rect x="106" y="366" width="4" height="103" rx="0" fill="#64DCF3" stroke="#64DCF3" />
+  <rect x="129" y="370" width="37" height="34" rx="8" fill="#64DCF3" stroke="#64DCF3" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" data-width="37" x="147.5" y="387.0" fill="#182942">01</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="27" font-weight="700" text-anchor="start" data-width="258" x="179" y="387.5" fill="#F4F8FF">Mensaje de usuario</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="303" x="130" y="429.0" fill="#ABC0D9">Conversación por sesión</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="303" x="130" y="461.0" fill="#ABC0D9">Mensajes en PostgreSQL</text>
+  <rect x="569" y="350" width="450" height="135" rx="18" fill="#14243D" stroke="#344C6D" />
+  <rect x="570" y="366" width="4" height="103" rx="0" fill="#64DCF3" stroke="#64DCF3" />
+  <rect x="593" y="370" width="37" height="34" rx="8" fill="#64DCF3" stroke="#64DCF3" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" data-width="37" x="611.5" y="387.0" fill="#182942">02</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="29" font-weight="700" text-anchor="start" data-width="358" x="643" y="387.5" fill="#F4F8FF">AgentService</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="403" x="594" y="429.0" fill="#ABC0D9">Contexto y bucle acotados</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="403" x="594" y="461.0" fill="#ABC0D9">Respuesta basada en resultados</text>
+  <rect x="1164" y="350" width="254" height="135" rx="18" fill="#14243D" stroke="#344C6D" />
+  <rect x="1165" y="366" width="4" height="103" rx="0" fill="#C6B4FF" stroke="#C6B4FF" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="29" font-weight="700" text-anchor="start" data-width="211" x="1189" y="387.5" fill="#F4F8FF">LiteLLM</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="22" font-weight="400" text-anchor="start" data-width="207" x="1189" y="429.0" fill="#ABC0D9">Adaptador LLM</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="22" font-weight="400" text-anchor="start" data-width="207" x="1189" y="461.0" fill="#ABC0D9">Modelo configurable</text>
+  <rect x="1530" y="350" width="310" height="135" rx="18" fill="#14243D" stroke="#344C6D" />
+  <rect x="1531" y="366" width="4" height="103" rx="0" fill="#C6B4FF" stroke="#C6B4FF" />
+  <rect x="1554" y="370" width="37" height="34" rx="8" fill="#C6B4FF" stroke="#C6B4FF" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" data-width="37" x="1572.5" y="387.0" fill="#182942">03</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="29" font-weight="700" text-anchor="start" data-width="218" x="1604" y="387.5" fill="#F4F8FF">Groq</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="263" x="1555" y="429.0" fill="#ABC0D9">GPT-OSS-120B</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="263" x="1555" y="461.0" fill="#ABC0D9">Selección de tools</text>
+  <polyline stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow64DCF3)" points="455,415 569,415" fill="none" stroke="#64DCF3" />
+  <rect x="461" y="372" width="102" height="32" rx="4" fill="#0B1426" stroke="#0B1426" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" data-width="102" x="512.0" y="388.0" fill="#64DCF3">Mensaje</text>
+  <polyline stroke-width="3" stroke-linejoin="round" marker-end="url(#arrowC6B4FF)" marker-start="url(#arrowC6B4FF)" points="1019,415 1164,415" fill="none" stroke="#C6B4FF" />
+  <rect x="1028" y="372" width="126" height="32" rx="4" fill="#0B1426" stroke="#0B1426" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" data-width="126" x="1091.0" y="388.0" fill="#C6B4FF">Contexto</text>
+  <polyline stroke-width="3" stroke-linejoin="round" marker-end="url(#arrowC6B4FF)" marker-start="url(#arrowC6B4FF)" points="1418,415 1530,415" fill="none" stroke="#C6B4FF" />
+  <rect x="1432" y="372" width="83" height="32" rx="4" fill="#0B1426" stroke="#0B1426" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" data-width="83" x="1473.5" y="388.0" fill="#C6B4FF">HTTPS</text>
+  <rect x="105" y="642" width="350" height="168" rx="18" fill="#14243D" stroke="#344C6D" />
+  <rect x="106" y="658" width="4" height="136" rx="0" fill="#7EE5BF" stroke="#7EE5BF" />
+  <rect x="129" y="662" width="37" height="34" rx="8" fill="#7EE5BF" stroke="#7EE5BF" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" data-width="37" x="147.5" y="679.0" fill="#182942">06</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="29" font-weight="700" text-anchor="start" data-width="258" x="179" y="679.5" fill="#F4F8FF">Trazas guardadas</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="22" font-weight="400" text-anchor="start" data-width="303" x="130" y="721.0" fill="#ABC0D9">Runs, estado y duración</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="22" font-weight="400" text-anchor="start" data-width="303" x="130" y="753.0" fill="#ABC0D9">Args y resultados saneados</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="22" font-weight="400" text-anchor="start" data-width="303" x="130" y="785.0" fill="#ABC0D9">Evidencia visible en el chat</text>
+  <rect x="569" y="602" width="450" height="199" rx="18" fill="#14243D" stroke="#344C6D" />
+  <rect x="570" y="618" width="4" height="167" rx="0" fill="#64DCF3" stroke="#64DCF3" />
+  <rect x="593" y="622" width="37" height="34" rx="8" fill="#64DCF3" stroke="#64DCF3" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" data-width="37" x="611.5" y="639.0" fill="#182942">04</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="29" font-weight="700" text-anchor="start" data-width="358" x="643" y="639.5" fill="#F4F8FF">ToolRegistry + Pydantic</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="403" x="594" y="681.0" fill="#ABC0D9">consultar_clima</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="403" x="594" y="713.0" fill="#ABC0D9">calcular_estadistica</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="403" x="594" y="745.0" fill="#ABC0D9">comparar_ciudades</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="403" x="594" y="777.0" fill="#ABC0D9">Valida nombre, tipos y rango</text>
+  <rect x="1164" y="642" width="254" height="140" rx="18" fill="#14243D" stroke="#344C6D" />
+  <rect x="1165" y="658" width="4" height="108" rx="0" fill="#7EE5BF" stroke="#7EE5BF" />
+  <rect x="1188" y="662" width="37" height="34" rx="8" fill="#7EE5BF" stroke="#7EE5BF" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" data-width="37" x="1206.5" y="679.0" fill="#182942">05</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="27" font-weight="700" text-anchor="start" data-width="162" x="1238" y="679.5" fill="#F4F8FF">PostgreSQL</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="22" font-weight="400" text-anchor="start" data-width="207" x="1189" y="721.0" fill="#ABC0D9">ORM de solo lectura</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="22" font-weight="400" text-anchor="start" data-width="207" x="1189" y="753.0" fill="#ABC0D9">Cálculo determinista</text>
+  <polyline stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow64DCF3)" points="747,485 747,602" fill="none" stroke="#64DCF3" />
+  <rect x="601" y="529" width="137" height="32" rx="4" fill="#0B1426" stroke="#0B1426" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" data-width="137" x="669.5" y="545.0" fill="#64DCF3">Tool call</text>
+  <polyline stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow7EE5BF)" points="867,602 867,485" fill="none" stroke="#7EE5BF" />
+  <rect x="875" y="529" width="137" height="32" rx="4" fill="#0B1426" stroke="#0B1426" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" data-width="137" x="943.5" y="545.0" fill="#7EE5BF">Resultado</text>
+  <polyline stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow7EE5BF)" marker-start="url(#arrow7EE5BF)" points="1019,710 1164,710" fill="none" stroke="#7EE5BF" />
+  <rect x="1046" y="671" width="90" height="32" rx="4" fill="#0B1426" stroke="#0B1426" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" data-width="90" x="1091.0" y="687.0" fill="#7EE5BF">ORM</text>
+  <polyline stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow7EE5BF)" points="569,453 506,453 506,707 455,707" fill="none" stroke="#7EE5BF" />
+  <rect x="458" y="540" width="101" height="32" rx="4" fill="#0B1426" stroke="#0B1426" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" data-width="101" x="508.5" y="556.0" fill="#7EE5BF">Persistir</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start" data-width="1294" x="105" y="868.5" fill="#FFD089">Sin datos suficientes: abstención  ·  Parámetros ambiguos o ausentes: aclaración</text>
+  <rect x="80" y="956" width="1760" height="75" rx="14" fill="#182B45" stroke="#344C6D" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start" data-width="245" x="106" y="992.5" fill="#64DCF3">DECISIÓN TÉCNICA</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="1460" x="350" y="992.5" fill="#F4F8FF">El cálculo y la evidencia salen de PostgreSQL. LiteLLM permite intercambiar el proveedor.</text>
+</svg>

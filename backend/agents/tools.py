@@ -89,21 +89,15 @@ class ToolRegistry:
                 self._error("invalid_arguments", "The tool arguments were invalid."),
                 self._elapsed(started),
             )
-        normalized = args.model_dump(mode="json", exclude_none=True)
         try:
             result = tool.handler(args)
-            validated_result = (
+            payload = (
                 ToolResult.model_validate(result)
                 if result["status"] == "error"
                 else ToolResult(
                     status=result["status"],
                     data=tool.result.model_validate(result).model_dump(mode="json"),
                 )
-            )
-            return (
-                normalized,
-                validated_result.model_dump(mode="json", exclude_none=True),
-                self._elapsed(started),
             )
         except ToolDataError as exc:
             if exc.code == "ambiguous_city":
@@ -119,24 +113,26 @@ class ToolRegistry:
                     code=exc.code,
                     message="The requested city could not be resolved.",
                 )
-            return (
-                normalized,
-                payload.model_dump(mode="json", exclude_none=True),
-                self._elapsed(started),
-            )
         except Exception:
             # Never log arguments, exception text, provider responses, or message content.
             logger.warning("agent_tool_execution_failed", extra={"tool_name": name})
-            return (
-                normalized,
-                self._error("tool_unavailable", "Weather data could not be queried."),
-                self._elapsed(started),
+            payload = ToolResult(
+                status="error",
+                code="tool_unavailable",
+                message="Weather data could not be queried.",
             )
+        return (
+            args.model_dump(mode="json", exclude_none=True),
+            payload.model_dump(mode="json", exclude_none=True),
+            self._elapsed(started),
+        )
 
     def _history(self, args: ConsultarClimaArgs) -> dict:
         city = self.repository.resolve_city(
             city_id=args.city_id, city_name=args.city_name, country_code=args.country_code
         )
+        if args.city_name and args.country_code is None:
+            args.country_code = city.country_code
         return self.repository.history(
             city,
             start=args.from_timestamp,
@@ -149,6 +145,8 @@ class ToolRegistry:
         city = self.repository.resolve_city(
             city_id=args.city_id, city_name=args.city_name, country_code=args.country_code
         )
+        if args.city_name and args.country_code is None:
+            args.country_code = city.country_code
         return self.repository.statistic(
             city,
             metric=args.metric,
@@ -166,6 +164,8 @@ class ToolRegistry:
         )
         if city_1.id == city_2.id:
             return self._error("cities_must_differ", "Choose two distinct canonical cities.")
+        args.country_code_1 = args.country_code_1 or city_1.country_code
+        args.country_code_2 = args.country_code_2 or city_2.country_code
         return self.repository.compare(
             [city_1, city_2],
             metric=args.metric,

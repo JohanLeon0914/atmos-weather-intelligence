@@ -86,7 +86,7 @@ if ($Phase -eq 'foundation') {
         SecretAccess 'atmos7-redis-ca' $identity
         SecretAccess 'atmos7-openweather' $identity
     }
-    G sql instances create $sql '--database-version=POSTGRES_16' '--edition=ENTERPRISE' '--tier=db-f1-micro' $regional '--availability-type=zonal' '--storage-type=SSD' '--storage-size=10' '--no-storage-auto-increase' '--backup-start-time=04:00' '--retained-backups-count=3' '--no-retain-backups-on-delete' '--no-final-backup' '--deletion-protection' '--assign-ip' '--connector-enforcement=REQUIRED'
+    G sql instances create $sql '--database-version=POSTGRES_16' '--edition=ENTERPRISE' '--tier=db-f1-micro' $regional '--availability-type=zonal' '--storage-type=SSD' '--storage-size=10' '--no-storage-auto-increase' '--backup-start-time=04:00' '--retained-backups-count=1' '--no-retain-backups-on-delete' '--no-final-backup' '--deletion-protection' '--assign-ip' '--connector-enforcement=REQUIRED'
     G sql databases create atmos "--instance=$sql"
     G redis instances create $redis $regional '--tier=basic' '--size=1' '--redis-version=redis_7_2' '--connect-mode=DIRECT_PEERING' "--network=$network" '--enable-auth' '--transit-encryption-mode=SERVER_AUTHENTICATION' '--redis-config=maxmemory-policy=noeviction'
     return
@@ -112,13 +112,13 @@ if ($Phase -eq 'release') {
     $migrationEnv = $baseline.Replace('POSTGRES_STATEMENT_TIMEOUT_MS=3500','POSTGRES_STATEMENT_TIMEOUT_MS=60000')
     G run jobs deploy $migrate $regional "--image=$apiImage" "--service-account=$migrationAccount" "--set-cloudsql-instances=$connection" "--set-env-vars=$migrationEnv" "--set-secrets=$appSecrets" '--command=python' '--args=manage.py,migrate,--noinput' '--tasks=1' '--parallelism=1' '--max-retries=0' '--task-timeout=300s' '--cpu=1' '--memory=512Mi'
     G run jobs execute $migrate $regional '--wait'
-    $apiFlags = @($regional,"--image=$apiImage","--service-account=$apiAccount",'--execution-environment=gen2','--ingress=all','--no-allow-unauthenticated','--invoker-iam-check','--no-use-http2','--port=8000','--cpu=1','--memory=1Gi','--concurrency=8','--min=0','--max=2','--timeout=900s','--no-cpu-boost',"--set-cloudsql-instances=$connection",'--startup-probe=tcpSocket.port=8000,periodSeconds=5,timeoutSeconds=2,failureThreshold=12')
+    $apiFlags = @($regional,"--image=$apiImage","--service-account=$apiAccount",'--execution-environment=gen2','--ingress=all','--no-allow-unauthenticated','--invoker-iam-check','--no-use-http2','--port=8000','--cpu=1','--memory=1Gi','--concurrency=8','--min=0','--max=2','--timeout=900s','--cpu-throttling','--no-cpu-boost',"--set-cloudsql-instances=$connection",'--startup-probe=tcpSocket.port=8000,periodSeconds=5,timeoutSeconds=2,failureThreshold=12')
     $apiSecrets = "$appSecrets,$redisSecrets,GROQ_API_KEY=$(SecretRef 'atmos7-groq')"
     $apiEnvironment = "$baseline,WEATHER_PROVIDER=openweather,LLM_MODEL=groq/openai/gpt-oss-120b,AGENT_MAX_RETRIES=0"
     G run deploy $api @apiFlags @vpc "--set-env-vars=$apiEnvironment" "--set-secrets=$apiSecrets"
     $apiUrl = G run services describe $api $regional '--format=value(status.url)'
     G run services add-iam-policy-binding $api $regional "--member=serviceAccount:$webAccount" '--role=roles/run.invoker'
-    G run deploy $web $regional "--image=$webImage" "--service-account=$webAccount" '--no-allow-unauthenticated' '--invoker-iam-check' '--no-use-http2' '--ingress=all' '--port=8080' '--cpu=1' '--memory=512Mi' '--concurrency=12' '--min=0' '--max=2' '--timeout=900s' '--no-cpu-boost' "--set-env-vars=ATMOS_BACKEND_URL=$apiUrl" "--set-secrets=ATMOS_ASSESSMENT_ACCESS=$(SecretRef 'atmos7-assessment')"
+    G run deploy $web $regional "--image=$webImage" "--service-account=$webAccount" '--no-allow-unauthenticated' '--invoker-iam-check' '--no-use-http2' '--ingress=all' '--port=8080' '--cpu=1' '--memory=512Mi' '--concurrency=12' '--min=0' '--max=2' '--timeout=900s' '--cpu-throttling' '--no-cpu-boost' "--set-env-vars=ATMOS_BACKEND_URL=$apiUrl" "--set-secrets=ATMOS_ASSESSMENT_ACCESS=$(SecretRef 'atmos7-assessment')"
     $webUrl = G run services describe $web $regional '--format=value(status.url)'
     if ($webUrl -notmatch '^https://[a-z0-9.-]+\.run\.app$' -or $apiUrl -notmatch '^https://[a-z0-9.-]+\.run\.app$') {
         throw 'Unexpected Cloud Run service URL.'
@@ -143,14 +143,21 @@ if ($Phase -eq 'publish') {
 if (-not $LocalCollectionStopped -or -not $SnapshotVerified -or -not $PSBoundParameters.ContainsKey('CarriedAttempts')) {
     throw 'Activation requires a verified import, disabled local provider traffic, and an explicit current-month counter.'
 }
-$ids = @($CityIds -split ',' | ForEach-Object { ([guid]$_).ToString() })
-if ($ids.Count -ne 6 -or @($ids | Select-Object -Unique).Count -ne 6) {
-    throw 'Supply exactly six distinct imported canonical UUIDs.'
+$ids = @()
+if ($CityIds) {
+    $ids = @($CityIds -split ',' | ForEach-Object { ([guid]$_).ToString() })
+    if ($ids.Count -ne 6 -or @($ids | Select-Object -Unique).Count -ne 6) {
+        throw 'For optional permanent monitoring, supply six distinct imported canonical UUIDs.'
+    }
 }
 $monthly = 10000 - $CarriedAttempts
 $openweather = 'OPENWEATHER_API_KEY=' + (SecretRef 'atmos7-openweather')
 $limits = "OPENWEATHER_REQUEST_BUDGET_PER_MINUTE=30,OPENWEATHER_REQUEST_BUDGET_PER_MONTH=$monthly,OPENWEATHER_MIN_REFRESH_INTERVAL_SECONDS=600"
 G run services update $api $regional "--update-env-vars=$limits" "--update-secrets=$openweather"
-G run jobs update $refresh $regional ("--update-env-vars=^|^WEATHER_SCHEDULED_REFRESH_ENABLED=true|OPENWEATHER_PERMANENT_CITY_IDS=" + ($ids -join ',') + '|' + $limits.Replace(',', '|')) "--update-secrets=$openweather"
+if ($ids.Count) {
+    G run jobs update $refresh $regional ("--update-env-vars=^|^WEATHER_SCHEDULED_REFRESH_ENABLED=true|OPENWEATHER_PERMANENT_CITY_IDS=" + ($ids -join ',') + '|' + $limits.Replace(',', '|')) "--update-secrets=$openweather"
+} else {
+    G run jobs update $refresh $regional "--update-env-vars=WEATHER_SCHEDULED_REFRESH_ENABLED=true,$limits" '--remove-env-vars=OPENWEATHER_PERMANENT_CITY_IDS' "--update-secrets=$openweather"
+}
 G run jobs execute $refresh $regional '--wait'
 Write-Output 'Inspect the private gateway and refresh execution before publishing.'

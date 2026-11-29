@@ -1,0 +1,112 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img">
+  <title>Arquitectura en Google Cloud</title>
+  <desc>Infraestructura temporal de evaluación · us-central1 · hasta el 2 de diciembre.</desc>
+  <defs>
+    <marker id="arrow64DCF3" viewBox="0 0 12 12" markerWidth="11" markerHeight="11" refX="11" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L12 6 L0 12 Z" fill="#64DCF3" />
+    </marker>
+    <marker id="arrow7EE5BF" viewBox="0 0 12 12" markerWidth="11" markerHeight="11" refX="11" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L12 6 L0 12 Z" fill="#7EE5BF" />
+    </marker>
+    <marker id="arrowFFD089" viewBox="0 0 12 12" markerWidth="11" markerHeight="11" refX="11" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L12 6 L0 12 Z" fill="#FFD089" />
+    </marker>
+    <marker id="arrowC6B4FF" viewBox="0 0 12 12" markerWidth="11" markerHeight="11" refX="11" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L12 6 L0 12 Z" fill="#C6B4FF" />
+    </marker>
+    <marker id="arrowABC0D9" viewBox="0 0 12 12" markerWidth="11" markerHeight="11" refX="11" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L12 6 L0 12 Z" fill="#ABC0D9" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1920" height="1080" rx="0" fill="#0B1426" stroke="#0B1426" />
+  <rect x="80" y="55" width="60" height="5" rx="0" fill="#64DCF3" stroke="#64DCF3" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="start" data-width="460" x="155" y="59.0" fill="#64DCF3">ATMOS  /  PRUEBA TÉCNICA</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="57" font-weight="700" text-anchor="start" data-width="1720" x="80" y="132.5" fill="#F4F8FF">Arquitectura en Google Cloud</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="27" font-weight="400" text-anchor="start" data-width="1740" x="82" y="195.0" fill="#ABC0D9">Infraestructura temporal de evaluación · us-central1 · hasta el 2 de diciembre.</text>
+  <rect x="80" y="234" width="1760" height="2" rx="0" fill="#344C6D" stroke="#344C6D" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="end" data-width="550" x="1840" y="58.5" fill="#FFD089">DESPLEGADA · FASE 7.2</text>
+  <rect stroke-dasharray="9 7" x="309" y="272" width="1230" height="649" rx="18" fill="#101D32" stroke="#344C6D" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="start" data-width="500" x="333" y="302.0" fill="#64DCF3">GOOGLE CLOUD  /  SERVICIOS ADMINISTRADOS</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" data-width="195" x="80" y="327.0" fill="#FFD089">ACCESO PÚBLICO</text>
+  <rect x="80" y="353" width="187" height="120" rx="18" fill="#14243D" stroke="#344C6D" />
+  <rect x="81" y="369" width="4" height="88" rx="0" fill="#64DCF3" stroke="#64DCF3" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" font-weight="700" text-anchor="start" data-width="144" x="105" y="390.5" fill="#F4F8FF">Navegador</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" data-width="140" x="105" y="432.0" fill="#ABC0D9">HTTPS / WSS</text>
+  <rect x="355" y="351" width="329" height="147" rx="18" fill="#14243D" stroke="#344C6D" />
+  <rect x="356" y="367" width="4" height="115" rx="0" fill="#64DCF3" stroke="#64DCF3" />
+  <rect x="379" y="371" width="37" height="34" rx="8" fill="#64DCF3" stroke="#64DCF3" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" data-width="37" x="397.5" y="388.0" fill="#182942">01</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start" data-width="237" x="429" y="388.5" fill="#F4F8FF">Gateway Cloud Run</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="282" x="380" y="430.0" fill="#ABC0D9">React + proxy Go</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="282" x="380" y="462.0" fill="#ABC0D9">Basic Authentication</text>
+  <rect x="865" y="350" width="359" height="148" rx="18" fill="#14243D" stroke="#344C6D" />
+  <rect x="866" y="366" width="4" height="116" rx="0" fill="#7EE5BF" stroke="#7EE5BF" />
+  <rect x="889" y="370" width="37" height="34" rx="8" fill="#7EE5BF" stroke="#7EE5BF" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" data-width="37" x="907.5" y="387.0" fill="#182942">02</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="27" font-weight="700" text-anchor="start" data-width="267" x="939" y="387.5" fill="#F4F8FF">Cloud Run · Django</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="312" x="890" y="429.0" fill="#ABC0D9">API ASGI protegida con IAM</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="312" x="890" y="461.0" fill="#ABC0D9">REST + WebSocket</text>
+  <rect x="1305" y="347" width="214" height="164" rx="18" fill="#14243D" stroke="#344C6D" />
+  <rect x="1306" y="363" width="4" height="132" rx="0" fill="#7EE5BF" stroke="#7EE5BF" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="29" font-weight="700" text-anchor="start" data-width="171" x="1330" y="384.5" fill="#F4F8FF">Cloud SQL</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="22" font-weight="400" text-anchor="start" data-width="167" x="1330" y="426.0" fill="#ABC0D9">PostgreSQL</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="22" font-weight="400" text-anchor="start" data-width="167" x="1330" y="458.0" fill="#ABC0D9">Auth Proxy</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="22" font-weight="400" text-anchor="start" data-width="167" x="1330" y="490.0" fill="#ABC0D9">Socket Unix</text>
+  <rect x="1305" y="593" width="214" height="150" rx="18" fill="#14243D" stroke="#344C6D" />
+  <rect x="1306" y="609" width="4" height="118" rx="0" fill="#7EE5BF" stroke="#7EE5BF" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="26" font-weight="700" text-anchor="start" data-width="171" x="1330" y="630.5" fill="#F4F8FF">Memorystore</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="167" x="1330" y="672.0" fill="#ABC0D9">Redis · VPC</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="167" x="1330" y="704.0" fill="#ABC0D9">AUTH + TLS</text>
+  <rect x="355" y="600" width="329" height="128" rx="18" fill="#14243D" stroke="#344C6D" />
+  <rect x="356" y="616" width="4" height="96" rx="0" fill="#C6B4FF" stroke="#C6B4FF" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="29" font-weight="700" text-anchor="start" data-width="286" x="380" y="637.5" fill="#F4F8FF">Cloud Scheduler</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="282" x="380" y="679.0" fill="#ABC0D9">Cron · cada 30 minutos</text>
+  <rect x="865" y="590" width="359" height="148" rx="18" fill="#14243D" stroke="#344C6D" />
+  <rect x="866" y="606" width="4" height="116" rx="0" fill="#C6B4FF" stroke="#C6B4FF" />
+  <rect x="889" y="610" width="37" height="34" rx="8" fill="#C6B4FF" stroke="#C6B4FF" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" data-width="37" x="907.5" y="627.0" fill="#182942">03</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="29" font-weight="700" text-anchor="start" data-width="267" x="939" y="627.5" fill="#F4F8FF">Cloud Run Job</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="312" x="890" y="669.0" fill="#ABC0D9">Refresco según demanda</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="312" x="890" y="701.0" fill="#ABC0D9">Leases activos por ciudad</text>
+  <rect x="1596" y="377" width="244" height="113" rx="18" fill="#14243D" stroke="#344C6D" />
+  <rect x="1597" y="393" width="4" height="81" rx="0" fill="#FFD089" stroke="#FFD089" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="29" font-weight="700" text-anchor="start" data-width="201" x="1621" y="414.5" fill="#F4F8FF">Groq</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="197" x="1621" y="456.0" fill="#ABC0D9">HTTPS · agente</text>
+  <rect x="1596" y="575" width="244" height="113" rx="18" fill="#14243D" stroke="#344C6D" />
+  <rect x="1597" y="591" width="4" height="81" rx="0" fill="#FFD089" stroke="#FFD089" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="29" font-weight="700" text-anchor="start" data-width="201" x="1621" y="612.5" fill="#F4F8FF">OpenWeather</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="197" x="1621" y="654.0" fill="#ABC0D9">HTTPS · clima</text>
+  <polyline stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow64DCF3)" points="267,411 355,411" fill="none" stroke="#64DCF3" />
+  <polyline stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow64DCF3)" marker-start="url(#arrow64DCF3)" points="684,412 865,412" fill="none" stroke="#64DCF3" />
+  <rect x="690" y="368" width="170" height="32" rx="4" fill="#0B1426" stroke="#0B1426" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" data-width="170" x="775.0" y="384.0" fill="#64DCF3">HTTPS · ID token</text>
+  <polyline stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow7EE5BF)" marker-start="url(#arrow7EE5BF)" points="1224,416 1305,416" fill="none" stroke="#7EE5BF" />
+  <polyline stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow7EE5BF)" points="1224,466 1262,466 1262,630 1305,630" fill="none" stroke="#7EE5BF" />
+  <polyline stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow7EE5BF)" points="1224,624 1240,624 1240,463 1305,463" fill="none" stroke="#7EE5BF" />
+  <polyline stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow7EE5BF)" marker-start="url(#arrow7EE5BF)" points="1224,695 1305,695" fill="none" stroke="#7EE5BF" />
+  <polyline stroke-width="3" stroke-linejoin="round" marker-end="url(#arrowC6B4FF)" points="684,664 865,664" fill="none" stroke="#C6B4FF" />
+  <rect x="693" y="621" width="164" height="32" rx="4" fill="#0B1426" stroke="#0B1426" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" data-width="164" x="775.0" y="637.0" fill="#C6B4FF">OAuth · jobs.run</text>
+  <polyline stroke-width="3" stroke-linejoin="round" marker-end="url(#arrowFFD089)" points="1197,350 1197,326 1552,326 1552,425 1596,425" fill="none" stroke="#FFD089" />
+  <polyline stroke-width="3" stroke-linejoin="round" marker-end="url(#arrowFFD089)" points="1224,483 1281,483 1281,540 1552,540 1552,612 1596,612" fill="none" stroke="#FFD089" />
+  <polyline stroke-width="3" stroke-linejoin="round" marker-end="url(#arrowFFD089)" points="1200,738 1200,765 1547,765 1547,660 1596,660" fill="none" stroke="#FFD089" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start" data-width="230" x="1291" y="555.5" fill="#7EE5BF">Direct VPC egress</text>
+  <rect x="355" y="794" width="329" height="101" rx="18" fill="#14243D" stroke="#344C6D" />
+  <rect x="356" y="810" width="4" height="69" rx="0" fill="#ABC0D9" stroke="#ABC0D9" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="29" font-weight="700" text-anchor="start" data-width="286" x="380" y="831.5" fill="#F4F8FF">Artifact Registry</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="282" x="380" y="873.0" fill="#ABC0D9">Imágenes por digest</text>
+  <rect x="721" y="794" width="345" height="101" rx="18" fill="#14243D" stroke="#344C6D" />
+  <rect x="722" y="810" width="4" height="69" rx="0" fill="#ABC0D9" stroke="#ABC0D9" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="29" font-weight="700" text-anchor="start" data-width="302" x="746" y="831.5" fill="#F4F8FF">Secret Manager</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="298" x="746" y="873.0" fill="#ABC0D9">Secretos fuera del código</text>
+  <rect x="1103" y="794" width="386" height="101" rx="18" fill="#14243D" stroke="#344C6D" />
+  <rect x="1104" y="810" width="4" height="69" rx="0" fill="#ABC0D9" stroke="#ABC0D9" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="29" font-weight="700" text-anchor="start" data-width="343" x="1128" y="831.5" fill="#F4F8FF">Cloud Logging</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="339" x="1128" y="873.0" fill="#ABC0D9">Logs de servicios y del Job</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="23" font-weight="700" text-anchor="start" data-width="305" x="1535" y="822.0" fill="#64DCF3">WebSocket: reconexión</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="23" font-weight="400" text-anchor="start" data-width="305" x="1535" y="858.5" fill="#ABC0D9">y reconciliación REST</text>
+  <rect x="80" y="956" width="1760" height="75" rx="14" fill="#182B45" stroke="#344C6D" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start" data-width="245" x="106" y="992.5" fill="#64DCF3">COSTO Y REFRESCO</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="1460" x="350" y="992.5" fill="#F4F8FF">Cloud Run escala a cero y factura por solicitud. PostgreSQL y Redis mantienen un costo fijo.</text>
+</svg>

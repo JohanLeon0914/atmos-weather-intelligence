@@ -1,0 +1,116 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img">
+  <title>Arquitectura local</title>
+  <desc>Un backend modular para la API, las tareas y los eventos.</desc>
+  <defs>
+    <marker id="arrow64DCF3" viewBox="0 0 12 12" markerWidth="11" markerHeight="11" refX="11" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L12 6 L0 12 Z" fill="#64DCF3" />
+    </marker>
+    <marker id="arrow7EE5BF" viewBox="0 0 12 12" markerWidth="11" markerHeight="11" refX="11" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L12 6 L0 12 Z" fill="#7EE5BF" />
+    </marker>
+    <marker id="arrowFFD089" viewBox="0 0 12 12" markerWidth="11" markerHeight="11" refX="11" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L12 6 L0 12 Z" fill="#FFD089" />
+    </marker>
+    <marker id="arrowC6B4FF" viewBox="0 0 12 12" markerWidth="11" markerHeight="11" refX="11" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L12 6 L0 12 Z" fill="#C6B4FF" />
+    </marker>
+    <marker id="arrowABC0D9" viewBox="0 0 12 12" markerWidth="11" markerHeight="11" refX="11" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L12 6 L0 12 Z" fill="#ABC0D9" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1920" height="1080" rx="0" fill="#0B1426" stroke="#0B1426" />
+  <rect x="80" y="55" width="60" height="5" rx="0" fill="#64DCF3" stroke="#64DCF3" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="start" data-width="460" x="155" y="59.0" fill="#64DCF3">ATMOS  /  PRUEBA TÉCNICA</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="57" font-weight="700" text-anchor="start" data-width="1720" x="80" y="132.5" fill="#F4F8FF">Arquitectura local</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="27" font-weight="400" text-anchor="start" data-width="1740" x="82" y="195.0" fill="#ABC0D9">Un backend modular para la API, las tareas y los eventos.</text>
+  <rect x="80" y="234" width="1760" height="2" rx="0" fill="#344C6D" stroke="#344C6D" />
+  <rect stroke-dasharray="9 7" x="80" y="276" width="1415" height="642" rx="18" fill="#101D32" stroke="#344C6D" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start" data-width="300" x="102" y="303.0" fill="#64DCF3">DOCKER COMPOSE</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="start" data-width="305" x="1535" y="303.0" fill="#ABC0D9">PROVEEDORES EXTERNOS</text>
+  <rect x="105" y="355" width="353" height="128" rx="18" fill="#14243D" stroke="#344C6D" />
+  <rect x="106" y="371" width="4" height="96" rx="0" fill="#64DCF3" stroke="#64DCF3" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="29" font-weight="700" text-anchor="start" data-width="310" x="130" y="392.5" fill="#F4F8FF">Frontend</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="23" font-weight="400" text-anchor="start" data-width="306" x="130" y="434.0" fill="#ABC0D9">React · TypeScript · Vite</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="23" font-weight="400" text-anchor="start" data-width="306" x="130" y="466.0" fill="#ABC0D9">Ant Design · TanStack Query</text>
+  <rect x="608" y="348" width="422" height="144" rx="18" fill="#14243D" stroke="#344C6D" />
+  <rect x="609" y="364" width="4" height="112" rx="0" fill="#64DCF3" stroke="#64DCF3" />
+  <rect x="632" y="368" width="37" height="34" rx="8" fill="#64DCF3" stroke="#64DCF3" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" data-width="37" x="650.5" y="385.0" fill="#182942">01</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="29" font-weight="700" text-anchor="start" data-width="330" x="682" y="385.5" fill="#F4F8FF">Django ASGI</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="375" x="633" y="427.0" fill="#ABC0D9">DRF · módulos weather y agents</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="375" x="633" y="459.0" fill="#ABC0D9">Channels · canal por ciudad</text>
+  <rect x="1150" y="355" width="319" height="128" rx="18" fill="#14243D" stroke="#344C6D" />
+  <rect x="1151" y="371" width="4" height="96" rx="0" fill="#7EE5BF" stroke="#7EE5BF" />
+  <rect x="1174" y="375" width="37" height="34" rx="8" fill="#7EE5BF" stroke="#7EE5BF" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" data-width="37" x="1192.5" y="392.0" fill="#182942">03</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="29" font-weight="700" text-anchor="start" data-width="227" x="1224" y="392.5" fill="#F4F8FF">PostgreSQL</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="272" x="1175" y="434.0" fill="#ABC0D9">Histórico y chat</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="272" x="1175" y="466.0" fill="#ABC0D9">Fuente de verdad</text>
+  <rect x="1540" y="343" width="300" height="108" rx="18" fill="#14243D" stroke="#344C6D" />
+  <rect x="1541" y="359" width="4" height="76" rx="0" fill="#FFD089" stroke="#FFD089" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="29" font-weight="700" text-anchor="start" data-width="257" x="1565" y="380.5" fill="#F4F8FF">OpenWeather</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="253" x="1565" y="422.0" fill="#ABC0D9">Clima y geocoding</text>
+  <rect x="1540" y="500" width="300" height="108" rx="18" fill="#14243D" stroke="#344C6D" />
+  <rect x="1541" y="516" width="4" height="76" rx="0" fill="#C6B4FF" stroke="#C6B4FF" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="29" font-weight="700" text-anchor="start" data-width="257" x="1565" y="537.5" fill="#F4F8FF">Groq</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="253" x="1565" y="579.0" fill="#ABC0D9">LiteLLM desde Django</text>
+  <rect x="105" y="698" width="353" height="130" rx="18" fill="#14243D" stroke="#344C6D" />
+  <rect x="106" y="714" width="4" height="98" rx="0" fill="#C6B4FF" stroke="#C6B4FF" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="29" font-weight="700" text-anchor="start" data-width="310" x="130" y="735.5" fill="#F4F8FF">Celery Beat</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="306" x="130" y="777.0" fill="#ABC0D9">Programa el despacho</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="306" x="130" y="809.0" fill="#ABC0D9">Publica la tarea inicial</text>
+  <rect x="608" y="664" width="422" height="188" rx="18" fill="#14243D" stroke="#344C6D" />
+  <rect x="609" y="680" width="4" height="156" rx="0" fill="#64DCF3" stroke="#64DCF3" />
+  <rect x="632" y="684" width="37" height="34" rx="8" fill="#64DCF3" stroke="#64DCF3" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" data-width="37" x="650.5" y="701.0" fill="#182942">04</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="29" font-weight="700" text-anchor="start" data-width="330" x="682" y="701.5" fill="#F4F8FF">Redis</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="375" x="633" y="743.0" fill="#ABC0D9">Caché y locks distribuidos</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="375" x="633" y="775.0" fill="#ABC0D9">Channel Layer · eventos</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="375" x="633" y="807.0" fill="#ABC0D9">Broker · cola de tareas</text>
+  <rect x="1150" y="676" width="319" height="162" rx="18" fill="#14243D" stroke="#344C6D" />
+  <rect x="1151" y="692" width="4" height="130" rx="0" fill="#C6B4FF" stroke="#C6B4FF" />
+  <rect x="1174" y="696" width="37" height="34" rx="8" fill="#C6B4FF" stroke="#C6B4FF" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" data-width="37" x="1192.5" y="713.0" fill="#182942">05</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="29" font-weight="700" text-anchor="start" data-width="227" x="1224" y="713.5" fill="#F4F8FF">Celery Worker</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="23" font-weight="400" text-anchor="start" data-width="272" x="1175" y="755.0" fill="#ABC0D9">Dispatcher: elige y encola</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="23" font-weight="400" text-anchor="start" data-width="272" x="1175" y="787.0" fill="#ABC0D9">Refresco por ciudad</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="23" font-weight="400" text-anchor="start" data-width="272" x="1175" y="819.0" fill="#ABC0D9">Reusa el servicio weather</text>
+  <polyline stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow64DCF3)" marker-start="url(#arrow64DCF3)" points="458,378 608,378" fill="none" stroke="#64DCF3" />
+  <rect x="483" y="344" width="100" height="32" rx="4" fill="#0B1426" stroke="#0B1426" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" data-width="100" x="533.0" y="360.0" fill="#64DCF3">REST</text>
+  <polyline stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow7EE5BF)" marker-start="url(#arrow7EE5BF)" points="458,450 608,450" fill="none" stroke="#7EE5BF" />
+  <rect x="474" y="411" width="119" height="32" rx="4" fill="#0B1426" stroke="#0B1426" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" data-width="119" x="533.5" y="427.0" fill="#7EE5BF">WebSocket</text>
+  <polyline stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow7EE5BF)" marker-start="url(#arrow7EE5BF)" points="1030,401 1150,401" fill="none" stroke="#7EE5BF" />
+  <rect x="1049" y="370" width="80" height="32" rx="4" fill="#0B1426" stroke="#0B1426" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" data-width="80" x="1089.0" y="386.0" fill="#7EE5BF">ORM</text>
+  <polyline stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow64DCF3)" marker-start="url(#arrow64DCF3)" points="815,492 815,664" fill="none" stroke="#64DCF3" />
+  <rect x="685" y="562" width="260" height="32" rx="4" fill="#0B1426" stroke="#0B1426" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" data-width="260" x="815.0" y="578.0" fill="#64DCF3">Caché · locks · eventos</text>
+  <polyline stroke-width="3" stroke-linejoin="round" marker-end="url(#arrowC6B4FF)" points="458,759 608,759" fill="none" stroke="#C6B4FF" />
+  <rect x="473" y="720" width="120" height="32" rx="4" fill="#0B1426" stroke="#0B1426" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" data-width="120" x="533.0" y="736.0" fill="#C6B4FF">Despacho</text>
+  <polyline stroke-width="3" stroke-linejoin="round" marker-end="url(#arrowC6B4FF)" points="1030,736 1150,736" fill="none" stroke="#C6B4FF" />
+  <rect x="1037" y="702" width="106" height="32" rx="4" fill="#0B1426" stroke="#0B1426" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" data-width="106" x="1090.0" y="718.0" fill="#C6B4FF">Consume</text>
+  <polyline stroke-width="3" stroke-linejoin="round" marker-end="url(#arrowC6B4FF)" points="1150,797 1030,797" fill="none" stroke="#C6B4FF" />
+  <rect x="1044" y="803" width="94" height="32" rx="4" fill="#0B1426" stroke="#0B1426" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" data-width="94" x="1091.0" y="819.0" fill="#C6B4FF">Encola</text>
+  <polyline stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow7EE5BF)" points="1320,676 1320,483" fill="none" stroke="#7EE5BF" />
+  <rect x="1265" y="609" width="110" height="32" rx="4" fill="#0B1426" stroke="#0B1426" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" data-width="110" x="1320.0" y="625.0" fill="#7EE5BF">ORM</text>
+  <polyline stroke-width="3" stroke-linejoin="round" marker-end="url(#arrowFFD089)" points="998,348 998,325 1508,325 1508,381 1540,381" fill="none" stroke="#FFD089" />
+  <rect x="1074" y="309" width="109" height="32" rx="4" fill="#0B1426" stroke="#0B1426" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" data-width="109" x="1128.5" y="325.0" fill="#FFD089">HTTPS</text>
+  <polyline stroke-width="3" stroke-linejoin="round" marker-end="url(#arrowC6B4FF)" points="1030,466 1085,466 1085,531 1540,531" fill="none" stroke="#C6B4FF" />
+  <rect x="1179" y="507" width="210" height="32" rx="4" fill="#0B1426" stroke="#0B1426" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" data-width="210" x="1284.0" y="523.0" fill="#C6B4FF">HTTPS · LiteLLM</text>
+  <polyline stroke-width="3" stroke-linejoin="round" marker-end="url(#arrowFFD089)" points="1469,765 1512,765 1512,424 1540,424" fill="none" stroke="#FFD089" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start" data-width="270" x="1537" y="463.5" fill="#FFD089">HTTPS desde el Worker</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="start" data-width="545" x="112" y="884.5" fill="#ABC0D9">02  Transporte, servicios y persistencia separados</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="start" data-width="660" x="744" y="884.5" fill="#7EE5BF">06  Channels publica observaciones nuevas tras el commit</text>
+  <rect x="80" y="956" width="1760" height="75" rx="14" fill="#182B45" stroke="#344C6D" />
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start" data-width="245" x="106" y="992.5" fill="#64DCF3">DECISIÓN TÉCNICA</text>
+  <text dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" data-width="1460" x="350" y="992.5" fill="#F4F8FF">Beat programa, el broker transporta y el Worker ejecuta ambas tareas.</text>
+</svg>
