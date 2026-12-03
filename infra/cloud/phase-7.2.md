@@ -111,3 +111,11 @@ gcloud scheduler jobs pause atmos7-weather-schedule --location=us-central1 --pro
 ```
 
 Recheck that all ATMOS resources, retained SQL or final backups, images, secret versions, paid log sinks, and reserved networking are gone. Cloud SQL storage/backups, Redis, registry and enabled secret versions can accrue costs independently of the Cloud Run services. Direct VPC interface and peering cleanup can delay subnet removal. Retain the project budget until billing has settled, then remove the assessment-specific budget if desired. Preserve local Docker volumes and the local snapshot.
+
+## Retirement execution record — December 2, 2026
+
+The owner requested deactivation after the assessment review. The guarded teardown was run against the verified project ID `atmos-516214` with the independent weather export verified. Cloud Run services and Jobs, Cloud Scheduler, Cloud SQL and its backups, Memorystore, Artifact Registry, seven Secret Manager secrets, five ATMOS service accounts, and the ATMOS Cloud SQL IAM binding were removed. The temporary evaluator credential was therefore removed. The local database and Docker data were preserved.
+
+The active `gcloud` default was the unrelated project `nutri-ia-7e1e2`; all retirement commands explicitly targeted `atmos-516214`. No operation targeted the default project. The project itself, its project-scoped billing budget, the Google default service account, and the default VPC were retained.
+
+The teardown reached the dedicated network cleanup and stopped because Google still had a managed `SERVERLESS` address attached to subnet `atmos7-run`. The address cannot be deleted manually; Cloud Run Direct VPC egress documentation gives a 1–2 hour release window after removing Cloud Run resources. The ATMOS subnet and `atmos7-net` therefore remain pending automatic address release and a later guarded teardown retry. No ATMOS application compute, database, Redis, scheduled job, stored image, or secret remains. Review the project billing report after delayed usage has settled; the budget is retained for that review.

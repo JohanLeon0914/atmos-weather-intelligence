@@ -2,7 +2,7 @@
 
 ATMOS is a full-stack weather dashboard and evidence-grounded AI assistant built for a technical assessment. It combines persisted weather observations, historical comparison, real-time notifications, and bounded natural-language tools.
 
-**Assessment deployment:** [atmos7-web-5xm2gbi7sa-uc.a.run.app](https://atmos7-web-5xm2gbi7sa-uc.a.run.app) · Basic Authentication required · available through **December 2, 2026 (Colombia time)**. Evaluator credentials are shared privately; they are not stored in this repository. See [cloud deployment record](infra/cloud/phase-7.2.md).
+**Assessment deployment:** Retired after review on **December 2, 2026 (Colombia time)**. The former [Google Cloud URL](https://atmos7-web-5xm2gbi7sa-uc.a.run.app) is no longer active, and its evaluator credential was removed. See the [deployment and retirement record](infra/cloud/phase-7.2.md). Local Docker Compose remains the way to run ATMOS.
 
 ## Contents
 
@@ -184,11 +184,11 @@ Work followed assessment requirements in approved phases, with acceptance criter
 
 ## Deployment and retirement
 
-The verified Google Cloud environment is temporary and expected to remain available through **December 2, 2026, inclusive, Colombia time**. A cold start may make the first request slower. Availability beyond that date can be coordinated with the candidate before retirement.
+The temporary Google Cloud environment was retired on **December 2, 2026 (Colombia time)** after the assessment. The former URL is retained above for historical reference and no longer serves the application. During the assessment, Cloud Run could scale to zero and its first request could incur a cold start.
 
-![Prepared and deployed Google Cloud architecture](docs/presentation/06-google-cloud.svg)
+![Google Cloud architecture used for the retired assessment deployment](docs/presentation/06-google-cloud.svg)
 
-Cloud Run application services scale to zero when idle. Cloud SQL, Memorystore, scheduled executions, registry storage, and enabled secrets may continue to incur charges. The recorded estimate and actual configuration are in [`infra/cloud/phase-7.2.md`](infra/cloud/phase-7.2.md). Deployment and guarded teardown instructions are in [`infra/cloud/README.md`](infra/cloud/README.md) and [`infra/cloud/teardown.ps1`](infra/cloud/teardown.ps1). Retirement requires a separate, explicit confirmation of the target project and verified data export.
+Cloud Run, Cloud SQL, Memorystore, Scheduler, Cloud Run Jobs, Artifact Registry, Secret Manager versions, and ATMOS service accounts were removed after the local weather export was verified. Google Cloud is releasing a managed Direct VPC egress address before the dedicated ATMOS subnet can be deleted; this temporary network residue has no running compute. The project and its billing budget remain so delayed charges can be reviewed. See the [retirement record](infra/cloud/phase-7.2.md) and the [Cloud Run Direct VPC cleanup guidance](https://docs.cloud.google.com/run/docs/configuring/vpc-direct-vpc). The local Docker Compose data was preserved.
 
 After the temporary deployment is retired, the local Docker Compose instructions above remain the supported way to run the project.
 
@@ -198,9 +198,9 @@ See the [final submission checklist](docs/submission-checklist.md) for repositor
 
 - [ ] Public GitHub repository: **add published repository URL**.
 - [x] Recorded technical demonstration on YouTube: [ATMOS technical demonstration](https://www.youtube.com/watch?v=fvb8MoXJh_0). The video has already been recorded; a new recording is not required.
-- [x] Verified assessment application: <https://atmos7-web-5xm2gbi7sa-uc.a.run.app>.
-- [ ] Obtain evaluator credentials through the candidate; credentials are shared privately and are not in the repository.
-- [x] Deployment availability deadline documented: December 2, 2026, Colombia time.
+- [x] Assessment application verified during Phase 7.2 and retired after review on December 2, 2026.
+- [x] Temporary evaluator credential removed from Secret Manager during retirement.
+- [x] Retirement date and remaining managed network cleanup documented.
 - [x] Local Compose startup and data-preserving stop instructions documented.
 - [x] Known evaluation, provider, real-time, cold-start, and cost limitations documented.
 - [x] Repository secret and history review completed for this submission; see final review notes supplied with the submission.

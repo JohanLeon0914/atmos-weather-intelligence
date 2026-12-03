@@ -4,9 +4,9 @@
 
 - Public GitHub repository: **replace with the published repository URL**. The configured origin URL is not confirmation that the repository is public.
 - YouTube demonstration video: [ATMOS technical demonstration](https://www.youtube.com/watch?v=fvb8MoXJh_0). The candidate recorded the demo locally and covered the cloud design; another recording is not required.
-- Verified assessment application: <https://atmos7-web-5xm2gbi7sa-uc.a.run.app>
-- Evaluator access: obtain the enabled Basic Authentication credential through the candidate and share it over a private channel. Do not add it to this file, the README, a commit, video, issue, or chat visible to evaluators.
-- Availability: through December 2, 2026, inclusive, Colombia time. Confirm any extension with the candidate before the scheduled retirement.
+- Assessment application: <https://atmos7-web-5xm2gbi7sa-uc.a.run.app> was verified for Phase 7.2 and retired on December 2, 2026, Colombia time.
+- Evaluator access: the temporary Basic Authentication secret was removed during retirement. Do not reuse or publish its former value.
+- Availability: ended on December 2, 2026, Colombia time. Local Docker Compose remains the fallback.
 - Local fallback: follow [README local instructions](../README.md#run-locally). The local Docker Compose stack remains available after the temporary cloud environment is retired.
 
 ## Final technical evidence
@@ -68,9 +68,9 @@ Before publication, confirm that origin is the intended assessment repository an
 
 - [ ] Replace the repository URL placeholder after approved publication.
 - [x] Add the already-recorded YouTube video URL.
-- [ ] Share evaluator credentials privately and test access with the evaluator.
+- [x] Temporary evaluator credentials removed at retirement.
 - [ ] Review project-scoped Billing; alerts are notifications, not a spending cap.
-- [ ] Verify the deployment deadline and coordinate any extension before retirement.
+- [x] Assessment deployment retired on December 2, 2026. A Google-managed Direct VPC address is pending automatic release before deleting the dedicated subnet/network.
 - [ ] Confirm that README test scores and limitations match this checklist.
 - [ ] Keep the local Compose project and weather database intact.
 - [ ] Request separate confirmation before committing or pushing. Do not perform teardown as part of submission.
